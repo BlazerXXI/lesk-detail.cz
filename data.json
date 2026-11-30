@@ -43,7 +43,7 @@
         "Odstranění běžných skvrn a nečistot z textilu",
         "Čištění a ošetření kožených povrchů dle materiálu",
         "Důkladné čištění podlahy a zavazadlového prostoru",
-        "Orientačně 4-5 hodin",
+        "Orientačně 4–5 hodin",
         "Extrakční čištění pouze za vhodných podmínek pro následné vysušení"
       ],
       "duration": 5,
@@ -53,13 +53,15 @@
     {
       "id": "upholstery-cleaning",
       "name": "Čištění jednotlivých sedadel",
-      "description": "Hloubkové čištění jednotlivých textilních sedadel pomocí extrakční techniky. Pomáhá odstranit běžné nečistoty, skvrny a zápach. Cena je uvedena za jedno sedadlo. Služba je dostupná pouze za vhodných podmínek pro následné vysušení.",
+      "description": "Hloubkové čištění jednotlivých textilních sedadel pomocí extrakční techniky. Pomáhá odstranit běžné nečistoty, skvrny a zápach. Cena je uvedena za jedno sedadlo a upravuje se podle velikosti vozidla. Minimální cena objednávky je 500 Kč. Služba je dostupná pouze za vhodných podmínek pro následné vysušení.",
       "features": [
         "Extrakční čištění jednotlivých textilních sedadel",
         "Odstranění běžných nečistot a skvrn",
         "Lokální čištění vybraných textilních ploch",
         "Šetrné čištění s ohledem na materiál",
         "Orientačně 20–30 minut/kus",
+        "Cena se upravuje podle kategorie vozidla",
+        "Minimální cena objednávky 500 Kč",
         "Služba dostupná pouze za vhodných podmínek pro následné vysušení"
       ],
       "duration": 1,
@@ -108,62 +110,61 @@
       "price": 3290,
       "active": false
     }
+  ],
+  "carTypes": [
+    {
+      "id": "small",
+      "name": "Malá městská auta",
+      "examples": "Škoda Fabia, VW Polo, Toyota Yaris, Hyundai i20, Kia Rio, Opel Corsa",
+      "multiplier": 1.0
+    },
+    {
+      "id": "compact",
+      "name": "Kompaktní vozy",
+      "examples": "VW Golf, Ford Focus, Opel Astra, Škoda Scala, Seat Leon, Hyundai i30, Kia Ceed",
+      "multiplier": 1.05
+    },
+    {
+      "id": "middle",
+      "name": "Střední třída",
+      "examples": "Škoda Octavia, VW Passat, Ford Mondeo, Škoda Superb, Mazda 6, Toyota Avensis",
+      "multiplier": 1.15
+    },
+    {
+      "id": "large-wagon",
+      "name": "Velké kombi a prémiové vozy",
+      "examples": "BMW řady 5 Touring, Mercedes-Benz E Kombi, Audi A6 Avant, Volvo V90",
+      "multiplier": 1.2
+    },
+    {
+      "id": "compact-suv",
+      "name": "Kompaktní SUV",
+      "examples": "VW T-Roc, VW Tiguan, Ford Kuga, BMW X1, Nissan Qashqai, Hyundai Tucson",
+      "multiplier": 1.15
+    },
+    {
+      "id": "middle-suv",
+      "name": "Střední a velké SUV",
+      "examples": "Škoda Kodiaq, BMW X3, Audi Q5, Mercedes-Benz GLC, Volvo XC60",
+      "multiplier": 1.25
+    },
+    {
+      "id": "large-suv",
+      "name": "Velká SUV",
+      "examples": "BMW X5, Audi Q7, VW Touareg, Mercedes-Benz GLE, Volvo XC90",
+      "multiplier": 1.35
+    },
+    {
+      "id": "mpv",
+      "name": "7místná SUV a MPV",
+      "examples": "Škoda Kodiaq 7 míst, VW Sharan, Ford Galaxy, Seat Alhambra",
+      "multiplier": 1.35
+    },
+    {
+      "id": "van",
+      "name": "Velké dodávky a mikrobusy",
+      "examples": "VW Transporter, Mercedes-Benz Vito, Ford Transit Custom, Renault Trafic",
+      "multiplier": 1.5
+    }
   ]
-},
-	"carTypes": [
-		{
-			"id": "small",
-			"name": "Malá městská auta",
-			"examples": "Škoda Fabia, VW Polo, Toyota Yaris, Hyundai i20, Kia Rio, Opel Corsa",
-			"multiplier": 1.0
-		},
-		{
-			"id": "compact",
-			"name": "Kompaktní vozy",
-			"examples": "VW Golf, Ford Focus, Opel Astra, Škoda Scala, Seat Leon, Hyundai i30, Kia Ceed",
-			"multiplier": 1.05
-		},
-		{
-			"id": "middle",
-			"name": "Střední třída",
-			"examples": "Škoda Octavia, VW Passat, Ford Mondeo, Škoda Superb, Mazda 6, Toyota Avensis",
-			"multiplier": 1.15
-		},
-		{
-			"id": "large-wagon",
-			"name": "Velké kombi a prémiové vozy",
-			"examples": "BMW řady 5 Touring, Mercedes-Benz E Kombi, Audi A6 Avant, Volvo V90",
-			"multiplier": 1.2
-		},
-		{
-			"id": "compact-suv",
-			"name": "Kompaktní SUV",
-			"examples": "VW T-Roc, VW Tiguan, Ford Kuga, BMW X1, Nissan Qashqai, Hyundai Tucson",
-			"multiplier": 1.15
-		},
-		{
-			"id": "middle-suv",
-			"name": "Střední a velké SUV",
-			"examples": "Škoda Kodiaq, BMW X3, Audi Q5, Mercedes-Benz GLC, Volvo XC60",
-			"multiplier": 1.25
-		},
-		{
-			"id": "large-suv",
-			"name": "Velká SUV",
-			"examples": "BMW X5, Audi Q7, VW Touareg, Mercedes-Benz GLE, Volvo XC90",
-			"multiplier": 1.35
-		},
-		{
-			"id": "mpv",
-			"name": "7místná SUV a MPV",
-			"examples": "Škoda Kodiaq 7 míst, VW Sharan, Ford Galaxy, Seat Alhambra",
-			"multiplier": 1.35
-		},
-		{
-			"id": "van",
-			"name": "Velké dodávky a mikrobusy",
-			"examples": "VW Transporter, Mercedes-Benz Vito, Ford Transit Custom, Renault Trafic",
-			"multiplier": 1.5
-		}
-	]
 }
