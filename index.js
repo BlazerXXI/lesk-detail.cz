@@ -1167,6 +1167,15 @@ if (form) {
 			if (!result.success) {
 				throw new Error(result.error || "Rezervaci se nepodařilo vytvořit.");
 			}
+			
+			// Google Analytics 4 — successful booking
+window.dataLayer = window.dataLayer || [];
+
+window.dataLayer.push({
+    event: "booking_success",
+    booking_service_ids: serviceIds,
+    car_type: carTypeId
+});
 
 			showFormStatus(
 				"Děkujeme! Vaše rezervace byla přijata. Termín je dočasně blokován na 12 hodin a čeká na naše potvrzení.",
