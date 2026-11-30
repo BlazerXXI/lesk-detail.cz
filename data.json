@@ -1,110 +1,115 @@
+
 {
-	"catalog": [
-		{
-			"id": "basic-interior",
-			"name": "Běžné čištění interiéru",
-			"description": "Pravidelné čištění interiéru pro udržení čistoty a svěžího vzhledu.",
-			"features": [
-				"Důkladné vysátí interiéru a zavazadlového prostoru",
-				"Čištění palubní desky a vnitřních plastů",
-				"Čištění vnitřních částí dveří",
-				"Čištění vnitřních skel",
-				"Ošetření plastových povrchů",
-				"Orientačně 1,5–2,5 hodiny"
-			],
-			"duration": 2,
-			"price": 900,
-			"active": true
-		},
-		{
-			"id": "detailed-interior",
-			"name": "Detailní čištění interiéru",
-			"description": "Důkladnější péče o interiér včetně detailů a hůře dostupných míst.",
-			"features": [
-				"Vše z běžného čištění interiéru",
-				"Čištění ventilačních otvorů a jejich lamel",
-				"Detailní čištění spár, záhybů a těžko dostupných míst",
-				"Čištění gumového těsnění a dveřních průchodek",
-				"Čištění dveřních pantů, omezovačů a zámků",
-				"Orientačně 2,5–3,5 hodiny"
-			],
-			"duration": 4,
-			"price": 1500,
-			"active": true
-		},
-		{
-			"id": "deep-interior",
-			"name": "Hloubkové čištění interiéru",
-			"description": "Komplexní hloubkové čištění včetně tepování textilních povrchů.",
-			"features": [
-				"Vše z detailního čištění interiéru",
-				"Tepování textilních sedadel a koberců",
-				"Odstranění běžných skvrn a nečistot z textilu",
-				"Čištění a ošetření kožených povrchů dle materiálu",
-				"Důkladné čištění podlahy a zavazadlového prostoru",
-				"Orientačně 4–6 hodin"
-			],
-			"duration": 6,
-			"price": 2500,
-			"active": true
-		},
-		{
-			"id": "upholstery-cleaning",
-			"name": "Tepování sedadel a koberců",
-			"description": "Samostatné hloubkové čištění textilních sedadel a koberců.",
-			"features": [
-				"Extrakční čištění textilních sedadel",
-				"Tepování koberečků a vybraných textilních ploch",
-				"Ošetření běžných skvrn",
-				"Orientačně 1,5–2,5 hodiny"
-			],
-			"duration": 3,
-			"price": 1300,
-			"active": true
-		},
-		{
-			"id": "headlight-polishing",
-			"name": "Leštění světlometů",
-			"description": "Renovace zašlých a zažloutlých předních světlometů. Cena za pár.",
-			"features": [
-				"Příprava a broušení povrchu",
-				"Strojní leštění plastu",
-				"Odstranění oxidace a zákalu",
-				"Aplikace ochranné vrstvy proti UV záření",
-				"Orientačně 1–2 hodiny"
-			],
-			"duration": 2,
-			"price": 700,
-			"active": true
-		},
-		{
-			"id": "engine-bay-cleaning",
-			"name": "Mytí motorového prostoru",
-			"description": "Čištění motorového prostoru po individuální domluvě.",
-			"features": [
-				"Šetrné čištění dostupných částí",
-				"Ošetření vhodných plastových povrchů",
-				"Cena a rozsah dle stavu vozidla"
-			],
-			"duration": 2,
-			"price": 900,
-			"active": false
-		},
-		{
-			"id": "sale-preparation",
-			"name": "Kompletní péče o interiér a světlomety",
-			"description": "Individuální balíček pro přípravu vozidla na prodej.",
-			"features": [
-				"Hloubkové čištění interiéru",
-				"Renovace předních světlometů",
-				"Fotografie před a po",
-				"Cena dle velikosti a stavu vozidla"
-			],
-			"duration": 8,
-			"price": 3290,
-			"active": false
-		}
-	],
+  "catalog": [
+    {
+      "id": "basic-interior",
+      "name": "Běžné čištění interiéru",
+      "description": "Pravidelné čištění interiéru pro udržení čistoty a svěžího vzhledu.",
+      "features": [
+        "Důkladné vysátí interiéru a zavazadlového prostoru",
+        "Čištění palubní desky a vnitřních plastů",
+        "Čištění vnitřních částí dveří",
+        "Čištění vnitřních skel",
+        "Ošetření plastových povrchů",
+        "Orientačně 1,5–2,5 hodiny"
+      ],
+      "duration": 2,
+      "price": 690,
+      "active": true
+    },
+    {
+      "id": "detailed-interior",
+      "name": "Detailní čištění interiéru",
+      "description": "Důkladnější péče o interiér včetně detailů a hůře dostupných míst.",
+      "features": [
+        "Vše z běžného čištění interiéru",
+        "Čištění ventilačních otvorů a jejich lamel",
+        "Detailní čištění spár, záhybů a těžko dostupných míst",
+        "Čištění gumového těsnění a dveřních průchodek",
+        "Čištění dveřních pantů, omezovačů a zámků",
+        "Orientačně 2,5–3,5 hodiny"
+      ],
+      "duration": 4,
+      "price": 990,
+      "active": true
+    },
+    {
+      "id": "deep-interior",
+      "name": "Hloubkové čištění interiéru",
+      "description": "Komplexní hloubkové čištění interiéru včetně extrakčního čištění textilních povrchů. Dostupné pouze za vhodných podmínek pro následné vysušení.",
+      "features": [
+        "Vše z detailního čištění interiéru",
+        "Extrakční čištění textilních sedadel a koberců",
+        "Odstranění běžných skvrn a nečistot z textilu",
+        "Čištění a ošetření kožených povrchů dle materiálu",
+        "Důkladné čištění podlahy a zavazadlového prostoru",
+        "Orientačně 4-5 hodin",
+        "Extrakční čištění pouze za vhodných podmínek pro následné vysušení"
+      ],
+      "duration": 5,
+      "price": 1490,
+      "active": true
+    },
+    {
+      "id": "upholstery-cleaning",
+      "name": "Čištění jednotlivých sedadel",
+      "description": "Hloubkové čištění jednotlivých textilních sedadel pomocí extrakční techniky. Pomáhá odstranit běžné nečistoty, skvrny a zápach. Cena je uvedena za jedno sedadlo. Služba je dostupná pouze za vhodných podmínek pro následné vysušení.",
+      "features": [
+        "Extrakční čištění jednotlivých textilních sedadel",
+        "Odstranění běžných nečistot a skvrn",
+        "Lokální čištění vybraných textilních ploch",
+        "Šetrné čištění s ohledem na materiál",
+        "Orientačně 20–30 minut/kus",
+        "Služba dostupná pouze za vhodných podmínek pro následné vysušení"
+      ],
+      "duration": 1,
+      "price": 250,
+      "active": true
+    },
+    {
+      "id": "headlight-polishing",
+      "name": "Leštění světlometů",
+      "description": "Renovace zašlých a zažloutlých předních světlometů pro lepší vzhled a průhlednost. Cena za pár.",
+      "features": [
+        "Příprava a broušení povrchu",
+        "Strojní leštění plastu",
+        "Odstranění oxidace a zákalu",
+        "Aplikace ochranné vrstvy proti UV záření",
+        "Orientačně 1–2 hodiny"
+      ],
+      "duration": 2,
+      "price": 700,
+      "active": true
+    },
+    {
+      "id": "engine-bay-cleaning",
+      "name": "Mytí motorového prostoru",
+      "description": "Šetrné čištění motorového prostoru po individuální domluvě.",
+      "features": [
+        "Šetrné čištění dostupných částí",
+        "Ošetření vhodných plastových povrchů",
+        "Cena a rozsah dle stavu vozidla"
+      ],
+      "duration": 2,
+      "price": 900,
+      "active": false
+    },
+    {
+      "id": "sale-preparation",
+      "name": "Kompletní péče o interiér a světlomety",
+      "description": "Individuální balíček pro přípravu vozidla na prodej.",
+      "features": [
+        "Hloubkové čištění interiéru",
+        "Renovace předních světlometů",
+        "Fotografie před a po",
+        "Cena dle velikosti a stavu vozidla"
+      ],
+      "duration": 8,
+      "price": 3290,
+      "active": false
+    }
+  ]
+},
 	"carTypes": [
 		{
 			"id": "small",
