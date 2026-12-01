@@ -96,10 +96,12 @@ const formatStartingPrice = (price) =>
 		? '<a href="#ceny">Vyberte si svou první službu</a>'
 		: `od ${price.toLocaleString("cs-CZ")} Kč`;
 
-// Round final prices to the nearest 100 CZK
-function roundPrice(price) {
-	return Math.round(price / 100) * 100;
+// Round final prices to beautiful "...90 CZK" endings (e.g. 1590, 2390)
+function roundPrice(price, multiplier = 1) {
+	if (multiplier === 1) return price;
+	return Math.round(price / 100) * 100 - 10;
 }
+
 function getCarMultiplier() {
 	const option = carTypeSelect?.selectedOptions[0];
 
