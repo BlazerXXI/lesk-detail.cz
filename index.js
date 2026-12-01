@@ -97,10 +97,18 @@ const formatStartingPrice = (price) =>
 		: `od ${price.toLocaleString("cs-CZ")} Kč`;
 
 // Round final prices to beautiful "...90 CZK" endings (e.g. 1590, 2390)
+const czNumberFormatter = new Intl.NumberFormat('cs-CZ', {
+	maximumFractionDigits: 0,
+});
+
 function roundPrice(price, multiplier = 1) {
-	if (multiplier === 1) return price;
+	if (multiplier === 1) return Math.round(price);
 	const roundedHundred = Math.round(price / 100) * 100;
 	return Math.max(90, roundedHundred - 10);
+}
+
+function formatPrice(price) {
+	return `${czNumberFormatter.format(price)}\u00A0Kč`;
 }
 
 function getCarMultiplier() {
@@ -117,11 +125,16 @@ function getCarMultiplier() {
 function getPricedServices() {
 	const multiplier = getCarMultiplier();
 
-	return Array.from(selectedServices.values()).map((service) => ({
-		...service,
-		finalPrice: roundPrice(service.price * multiplier, multiplier),
-	}));
+	return Array.from(selectedServices.values()).map((service) => {
+		const finalPrice = roundPrice(service.price * multiplier, multiplier);
+		return {
+			...service,
+			finalPrice,
+			formattedPrice: formatPrice(finalPrice),
+		};
+	});
 }
+
 
 
 // Update all prices and the order summary
