@@ -871,6 +871,7 @@ function renderBookingCalendar() {
 		const isPast = date < today;
 		const isSelected = bookingDate?.value === dateString;
 
+		console.log("isAvailable: ", isAvailable);
 		if (!isAvailable || isPast) {
 			button.disabled = true;
 			button.classList.add("unavailable");
@@ -906,20 +907,20 @@ async function loadBookingSlots() {
 		String(currentMonth.getMonth() + 1).padStart(2, "0"),
 	].join("-");
 
-	if (!carTypeId || serviceIds.length === 0) {
-		availableDates.clear();
-		availableCombinationsByDate = {};
-		bookingDate.value = "";
+	// if (!carTypeId || serviceIds.length === 0) {
+	// 	availableDates.clear();
+	// 	availableCombinationsByDate = {};
+	// 	bookingDate.value = "";
 
-		resetBookingTimes("Vyberte vozidlo a služby");
+	// 	resetBookingTimes("Vyberte vozidlo a služby");
 
-		if (bookingTimesContainer) {
-			bookingTimesContainer.hidden = true;
-		}
+	// 	if (bookingTimesContainer) {
+	// 		bookingTimesContainer.hidden = true;
+	// 	}
 
-		renderBookingCalendar();
-		return;
-	}
+	// 	renderBookingCalendar();
+	// 	return;
+	// }
 
 	if (bookingTimesContainer) {
 		bookingTimesContainer.hidden = false;
@@ -934,12 +935,23 @@ async function loadBookingSlots() {
 		if (!monthData) {
 			bookingCalendar.classList.add("loading");
 
-			const params = new URLSearchParams({
+			const emptyParams = new URLSearchParams({
+				action: "month",
+				month: month,
+				serviceIds: JSON.stringify(["detailed-interior"]),
+				carTypeId: "middle",
+			});
+
+			let params = new URLSearchParams({
 				action: "month",
 				month: month,
 				serviceIds: JSON.stringify(serviceIds),
 				carTypeId: carTypeId,
 			});
+
+			if (!carTypeId || serviceIds.length === 0) {
+				params = emptyParams;
+			}
 
 			const response = await fetch(`${BOOKING_API_URL}?${params.toString()}`);
 
@@ -991,6 +1003,7 @@ async function loadBookingSlots() {
 // Показываем доступные комбинации услуг для выбранной даты
 function loadSelectedDateSlots() {
 	if (!bookingDate || !bookingTime) return;
+	const { carTypeId, serviceIds } = getBookingParameters();
 
 	const date = bookingDate.value;
 
@@ -1018,7 +1031,17 @@ function loadSelectedDateSlots() {
 
 	const notice = document.getElementById("booking-combination-notice");
 
-	if (!exactCombination) {
+	if (!carTypeId || serviceIds.length === 0) {
+		if (notice) {
+			notice.hidden = false;
+			notice.innerHTML = `
+				<strong>Vyberte prosím třídu vozidla a alespoň jednu službu</strong>
+			`;
+		}
+
+		resetBookingTimes("Vyberte prosím jiný den");
+		return;
+	} else if (!exactCombination) {
 		if (notice) {
 			notice.hidden = false;
 			notice.innerHTML = `
@@ -1167,15 +1190,15 @@ if (form) {
 			if (!result.success) {
 				throw new Error(result.error || "Rezervaci se nepodařilo vytvořit.");
 			}
-			
-			// Google Analytics 4 — successful booking
-window.dataLayer = window.dataLayer || [];
 
-window.dataLayer.push({
-    event: "booking_success",
-    booking_service_ids: serviceIds,
-    car_type: carTypeId
-});
+			// Google Analytics 4 — successful booking
+			window.dataLayer = window.dataLayer || [];
+
+			window.dataLayer.push({
+				event: "booking_success",
+				booking_service_ids: serviceIds,
+				car_type: carTypeId,
+			});
 
 			showFormStatus(
 				"Děkujeme! Vaše rezervace byla přijata. Termín je dočasně blokován na 12 hodin a čeká na naše potvrzení.",
