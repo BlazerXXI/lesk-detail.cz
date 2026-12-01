@@ -99,7 +99,8 @@ const formatStartingPrice = (price) =>
 // Round final prices to beautiful "...90 CZK" endings (e.g. 1590, 2390)
 function roundPrice(price, multiplier = 1) {
 	if (multiplier === 1) return price;
-	return Math.round(price / 100) * 100 - 10;
+	const roundedHundred = Math.round(price / 100) * 100;
+	return Math.max(90, roundedHundred - 10);
 }
 
 function getCarMultiplier() {
@@ -118,9 +119,10 @@ function getPricedServices() {
 
 	return Array.from(selectedServices.values()).map((service) => ({
 		...service,
-		finalPrice: roundPrice(service.price * multiplier),
+		finalPrice: roundPrice(service.price * multiplier, multiplier),
 	}));
 }
+
 
 // Update all prices and the order summary
 function updateTotalPrice() {
