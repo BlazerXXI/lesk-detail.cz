@@ -86,31 +86,43 @@ function syncCarTypeOptions() {
 	carTypeFormSelect.value = selectedValue;
 }
 
-const formatPrice = (price) =>
-	!price
-		? '<a href="#ceny">Vyberte si svou první službu</a>'
-		: `${price.toLocaleString("cs-CZ")} Kč`;
 
-const formatStartingPrice = (price) =>
-	!price
-		? '<a href="#ceny">Vyberte si svou první službu</a>'
-		: `od ${price.toLocaleString("cs-CZ")} Kč`;
-
-// Round final prices to beautiful "...90 CZK" endings (e.g. 1590, 2390)
-const czNumberFormatter = new Intl.NumberFormat('cs-CZ', {
+// Price formatting
+const czNumberFormatter = new Intl.NumberFormat("cs-CZ", {
+	minimumFractionDigits: 0,
 	maximumFractionDigits: 0,
 });
 
+function formatPrice(price) {
+	if (!price) {
+		return '<a href="#ceny">Vyberte si svou první službu</a>';
+	}
+
+	return `${czNumberFormatter.format(Math.round(price))}\u00A0Kč`;
+}
+
+function formatStartingPrice(price) {
+	if (!price) {
+		return '<a href="#ceny">Vyberte si svou první službu</a>';
+	}
+
+	return `od ${czNumberFormatter.format(Math.round(price))}\u00A0Kč`;
+}
+
+// Round multiplied prices to beautiful ...90 endings
 function roundPrice(price, multiplier = 1) {
-	if (multiplier === 1) return Math.round(price);
+	if (!Number.isFinite(price)) return 0;
+
+	if (multiplier <= 1) {
+		return Math.round(price);
+	}
+
 	const roundedHundred = Math.round(price / 100) * 100;
+
 	return Math.max(90, roundedHundred - 10);
 }
 
-function formatPrice(price) {
-	return `${czNumberFormatter.format(price)}\u00A0Kč`;
-}
-
+// Get selected vehicle multiplier
 function getCarMultiplier() {
 	const option = carTypeSelect?.selectedOptions[0];
 
@@ -118,15 +130,23 @@ function getCarMultiplier() {
 
 	const multiplier = Number(option.dataset.multiplier);
 
-	return Number.isFinite(multiplier) && multiplier > 0 ? multiplier : 1;
+	return Number.isFinite(multiplier) && multiplier > 0
+		? multiplier
+		: 1;
 }
 
-// Calculate the price of each selected service
-function getPricedServices() {
+// Always calculate price using the same rounding rules
+function getFinalPrice(basePrice) {
 	const multiplier = getCarMultiplier();
 
+	return roundPrice(basePrice * multiplier, multiplier);
+}
+
+// Calculate selected services
+function getPricedServices() {
 	return Array.from(selectedServices.values()).map((service) => {
-		const finalPrice = roundPrice(service.price * multiplier, multiplier);
+		const finalPrice = getFinalPrice(service.price);
+
 		return {
 			...service,
 			finalPrice,
@@ -135,9 +155,7 @@ function getPricedServices() {
 	});
 }
 
-
-
-// Update all prices and the order summary
+// Update all prices and order summary
 function updateTotalPrice() {
 	const pricedServices = getPricedServices();
 
@@ -159,40 +177,101 @@ function updateTotalPrice() {
 			? pricedServices
 					.map(
 						(service) => `
-                <div>
-                    ${service.name} — ${formatPrice(service.finalPrice)}
-                </div>
-            `,
+							<div>
+								${service.name} — ${formatPrice(service.finalPrice)}
+							</div>
+						`,
 					)
 					.join("")
 			: "Zatím nebyla vybrána žádná služba.";
 	}
 
-	// Update prices in service cards
+	// Update service cards
 	document
 		.querySelectorAll(".price-amount[data-base-price]")
 		.forEach((element) => {
 			const basePrice = Number(element.dataset.basePrice);
-			const finalPrice = roundPrice(basePrice * getCarMultiplier());
 
-			element.innerHTML = formatStartingPrice(finalPrice);
+			element.innerHTML = formatStartingPrice(
+				getFinalPrice(basePrice),
+			);
 		});
 
-	// Update prices in the form service select
+	// Update service select
 	if (serviceSelect) {
 		Array.from(serviceSelect.options).forEach((option) => {
 			if (!option.dataset.price) return;
 
 			const basePrice = Number(option.dataset.price);
-			const finalPrice = roundPrice(basePrice * getCarMultiplier());
 
-			option.textContent = `${option.dataset.name} — ${formatStartingPrice(finalPrice)}`;
+			option.textContent =
+				`${option.dataset.name} — ${formatStartingPrice(
+					getFinalPrice(basePrice),
+				)}`;
 		});
 	}
 
 	syncServiceCheckboxes();
 
 	return total;
+}
+
+// Render service checkboxes
+function renderServiceCheckboxes() {
+	if (!serviceCheckboxes) return;
+
+	serviceCheckboxes.innerHTML = catalog
+		.filter((item) => item.active)
+		.map(
+			(item) => `
+				<label class="service-checkbox">
+					<input
+						type="checkbox"
+						value="${item.id}"
+						data-name="${item.name}"
+						data-price="${item.price}"
+						${selectedServices.has(item.id) ? "checked" : ""}
+					>
+
+					<span>
+						<strong>${item.name}</strong>
+						<small>${formatStartingPrice(
+							getFinalPrice(item.price),
+						)}</small>
+					</span>
+				</label>
+			`,
+		)
+		.join("");
+
+	updateServiceDropdownLabel();
+}
+
+// Synchronize checkboxes with selectedServices
+function syncServiceCheckboxes() {
+	if (!serviceCheckboxes) return;
+
+	serviceCheckboxes
+		.querySelectorAll('input[type="checkbox"]')
+		.forEach((input) => {
+			input.checked = selectedServices.has(input.value);
+
+			const service = catalog.find(
+				(item) => item.id === input.value,
+			);
+
+			const priceElement = input
+				.closest("label")
+				?.querySelector("small");
+
+			if (service && priceElement) {
+				priceElement.innerHTML = formatStartingPrice(
+					getFinalPrice(service.price),
+				);
+			}
+		});
+
+	updateServiceDropdownLabel();
 }
 
 // Render service checkboxes
