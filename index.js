@@ -86,7 +86,6 @@ function syncCarTypeOptions() {
 	carTypeFormSelect.value = selectedValue;
 }
 
-
 // Price formatting
 const czNumberFormatter = new Intl.NumberFormat("cs-CZ", {
 	minimumFractionDigits: 0,
@@ -130,9 +129,7 @@ function getCarMultiplier() {
 
 	const multiplier = Number(option.dataset.multiplier);
 
-	return Number.isFinite(multiplier) && multiplier > 0
-		? multiplier
-		: 1;
+	return Number.isFinite(multiplier) && multiplier > 0 ? multiplier : 1;
 }
 
 // Always calculate price using the same rounding rules
@@ -192,9 +189,7 @@ function updateTotalPrice() {
 		.forEach((element) => {
 			const basePrice = Number(element.dataset.basePrice);
 
-			element.innerHTML = formatStartingPrice(
-				getFinalPrice(basePrice),
-			);
+			element.innerHTML = formatStartingPrice(getFinalPrice(basePrice));
 		});
 
 	// Update service select
@@ -204,10 +199,9 @@ function updateTotalPrice() {
 
 			const basePrice = Number(option.dataset.price);
 
-			option.textContent =
-				`${option.dataset.name} — ${formatStartingPrice(
-					getFinalPrice(basePrice),
-				)}`;
+			option.textContent = `${option.dataset.name} — ${formatStartingPrice(
+				getFinalPrice(basePrice),
+			)}`;
 		});
 	}
 
@@ -235,9 +229,7 @@ function renderServiceCheckboxes() {
 
 					<span>
 						<strong>${item.name}</strong>
-						<small>${formatStartingPrice(
-							getFinalPrice(item.price),
-						)}</small>
+						<small>${formatStartingPrice(getFinalPrice(item.price))}</small>
 					</span>
 				</label>
 			`,
@@ -256,13 +248,9 @@ function syncServiceCheckboxes() {
 		.forEach((input) => {
 			input.checked = selectedServices.has(input.value);
 
-			const service = catalog.find(
-				(item) => item.id === input.value,
-			);
+			const service = catalog.find((item) => item.id === input.value);
 
-			const priceElement = input
-				.closest("label")
-				?.querySelector("small");
+			const priceElement = input.closest("label")?.querySelector("small");
 
 			if (service && priceElement) {
 				priceElement.innerHTML = formatStartingPrice(
@@ -864,7 +852,7 @@ function renderCombinationDetails(combination) {
 		});
 
 		bookingCombinationSummary.textContent =
-			`${names.join(" + ")} · ${combination.durationHours} h · ` +
+			`${names.join(" + ")} · ${combination.durationMinuts * 60} h · ` +
 			`${Number(combination.price).toLocaleString("cs-CZ")} Kč`;
 	}
 
@@ -967,7 +955,6 @@ function renderBookingCalendar() {
 		const isPast = date < today;
 		const isSelected = bookingDate?.value === dateString;
 
-		console.log("isAvailable: ", isAvailable);
 		if (!isAvailable || isPast) {
 			button.disabled = true;
 			button.classList.add("unavailable");

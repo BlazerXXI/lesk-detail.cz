@@ -1,142 +1,200 @@
 {
-  "catalog": [
-    {
-      "id": "basic-interior",
-      "name": "Běžné čištění interiéru",
-      "description": "Pravidelná údržba pro svěží a čistý interiér bez prachu a šmouh. Ideální pro udržované vozy.",
-      "features": [
-        "Důkladné vysátí celého interiéru a zavazadlového prostoru",
-        "Vyčištění gumových či textilních koberečků",
-        "Setření prachu z palubní desky, středového tunelu a výplní dveří",
-        "Vyleštění vnitřních skel a zrcátek beze šmouh",
-        "Ošetření plastů šetrnou kosmetikou Koch Chemie (přirozený matný vzhled)",
-        "Časová náročnost: cca 1,5–2,5 hodiny"
-      ],
-      "duration": 2,
-      "price": 890,
-      "active": true
-    },
-    {
-      "id": "detailed-interior",
-      "name": "Detailní čištění interiéru",
-      "description": "Hloubková suchá péče o každý detail interiéru včetně mezidveřních prostorů, pantů a těžko dostupných spár.",
-      "features": [
-        "Vše z balíčku Běžné čištění interiéru",
-        "Detailní čištění ventilačních mřížek, tlačítek a spár detailingovými štětci",
-        "Vyčištění mezidveřních prostorů, prahů, pantů a omezovačů dveří",
-        "Ošetření gumového těsnění dveří proti přimrzání a stárnutí",
-        "Antistatická matná impregnace všech plastových povrchů bez mastného lesku",
-        "Časová náročnost: cca 2,5–3,5 hodiny"
-      ],
-      "duration": 4,
-      "price": 1390,
-      "active": true
-    },
-    {
-      "id": "deep-interior",
-      "name": "Hloubkové čištění interiéru (s tepováním)",
-      "description": "Kompletní detailing interiéru včetně hloubkového extrakčního tepování sedaček a koberců. Provádíme za vhodných podmínek pro vysušení.",
-      "features": [
-        "Vše z balíčku Detailní čištění interiéru",
-        "Hloubkové extrakční tepování textilních sedadel, koberců a kufru",
-        "Odstranění skvrn, zažrané špíny a zápachu z textilu",
-        "Šetrné čištění a výživa kožených sedadel (u koženého interiéru)",
-        "Důkladné vyčištění kolejnic sedadel, pedálů a podlahy",
-        "Časová náročnost: cca 4–5 hodin"
-      ],
-      "duration": 5,
-      "price": 2090,
-      "active": true
-    },
-    {
-      "id": "sale-preparation",
-      "name": "Kompletní péče o interiér a světlomety",
-      "description": "Zvýhodněný balíček pro maximální obnovu vozu nebo přípravu auta k prodeji. Úspora oproti jednotlivým službám.",
-      "features": [
-        "Kompletní hloubkové čištění interiéru včetně tepování",
-        "Renovace a strojní leštění obou předních světlometů s UV ochranou",
-        "Detailní vyčištění mezidveřních prostorů a zavazadlového prostoru",
-        "Sada fotografií Před / Po pro váš inzerát při prodeji vozu",
-        "Časová náročnost: cca 5–6 hodin"
-      ],
-      "duration": 6,
-      "price": 2690,
-      "active": false
-    },
-    {
-      "id": "headlight-polishing",
-      "name": "Renovace a leštění světlometů",
-      "description": "Vícekrokové broušení, leštění a UV ochrana zažloutlých předních světlometů pro lepší vzhled i svítivost v noci. Cena za pár.",
-      "features": [
-        "Důkladné maskování okolního laku proti poškození",
-        "Vícekrokové broušení a odstranění zažloutlé zoxidované vrstvy",
-        "Strojní leštění do dokonalé čirosti",
-        "Aplikace ochranného nátěru proti UV záření",
-        "Časová náročnost: cca 1–1,5 hodiny"
-      ],
-      "duration": 2,
-      "price": 890,
-      "active": true
-    },
-    {
-      "id": "upholstery-cleaning",
-      "name": "Tepování jednotlivých sedadel",
-      "description": "Lokální hloubkové čištění textilních sedadel profesionálním extraktorem. Cena je za 1 sedadlo (minimální objednávka 700 Kč).",
-      "features": [
-        "Hloubkové extrakční tepování vybraných textilních sedadel",
-        "Odstranění skvrn od nápojů, jídla a běžného znečištění",
-        "Šetrná chemie Koch Chemie bezpečná pro všechny druhy textilu",
-        "Minimální hodnota objednávky při výjezdu je 700 Kč",
-        "Časová náročnost: cca 20–30 minut / sedadlo"
-      ],
-      "duration": 1,
-      "price": 350,
-      "active": true
-    },
-    {
-      "id": "engine-bay-cleaning",
-      "name": "Čištění motorového prostoru",
-      "description": "Šetrné suché/parní čištění a konzervace plastů motorového prostoru po individuální domluvě.",
-      "features": [
-        "Bezpečné zakrytí citlivých elektronických částí",
-        "Šetrné odstranění prachu, mastnoty a listí",
-        "Impregnace plastových krytů a hadic (matný nelepivý povrch)"
-      ],
-      "duration": 2,
-      "price": 990,
-      "active": false
-    }
-  ],
-  "carTypes": [
-    {
-      "id": "small",
-      "name": "Malá a kompaktní auta (Hatchback)",
-      "examples": "Škoda Fabia, Scala, VW Golf, Polo, Hyundai i30, Kia Ceed, Ford Focus",
-      "multiplier": 1.0
-    },
-    {
-      "id": "middle",
-      "name": "Střední třída, Sedan a Kombi",
-      "examples": "Škoda Octavia, Superb, VW Passat, Audi A4/A6, BMW řady 3/5, Volvo V60/V90",
-      "multiplier": 1.15
-    },
-    {
-      "id": "suv",
-      "name": "SUV a Crossovery (5 míst)",
-      "examples": "Škoda Kamiq, Karoq, Kodiaq (5 míst), VW Tiguan, Touareg, Hyundai Tucson, BMW X3/X5",
-      "multiplier": 1.25
-    },
-    {
-      "id": "mpv",
-      "name": "7místná SUV a rodinná MPV",
-      "examples": "Škoda Kodiaq (7 míst), VW Sharan, Touran, Ford Galaxy, Seat Alhambra",
-      "multiplier": 1.35
-    },
-    {
-      "id": "van",
-      "name": "Dodávky a mikrobusy (8–9 míst)",
-      "examples": "VW Transporter, Multivan, Caravelle, Mercedes Vito / V-Class, Ford Transit",
-      "multiplier": 1.5
-    }
-  ]
+	"catalog": [
+		{
+			"id": "basic-interior",
+			"name": "Běžné čištění interiéru",
+			"description": "Pravidelná údržba pro svěží a čistý interiér bez prachu a šmouh. Ideální pro udržované vozy.",
+			"features": [
+				"Důkladné vysátí celého interiéru a zavazadlového prostoru",
+				"Vyčištění gumových či textilních koberečků",
+				"Setření prachu z palubní desky, středového tunelu a výplní dveří",
+				"Vyleštění vnitřních skel a zrcátek beze šmouh",
+				"Ošetření plastů šetrnou kosmetikou Koch Chemie (přirozený matný vzhled)",
+				"Časová náročnost: cca 1,5-2,5 hodiny"
+			],
+			"duration": 150,
+			"price": 890,
+			"active": true
+		},
+		{
+			"id": "detailed-interior",
+			"name": "Detailní čištění interiéru",
+			"description": "Hloubková suchá péče o každý detail interiéru včetně mezidveřních prostorů, pantů a těžko dostupných spár.",
+			"features": [
+				"Vše z balíčku Běžné čištění interiéru",
+				"Detailní čištění ventilačních mřížek, tlačítek a spár detailingovými štětci",
+				"Vyčištění mezidveřních prostorů, prahů, pantů a omezovačů dveří",
+				"Ošetření gumového těsnění dveří proti přimrzání a stárnutí",
+				"Antistatická matná impregnace všech plastových povrchů bez mastného lesku",
+				"Časová náročnost: cca 2,5-3,5 hodiny"
+			],
+			"duration": 240,
+			"price": 1390,
+			"active": true
+		},
+		{
+			"id": "deep-interior",
+			"name": "Hloubkové čištění interiéru (s tepováním)",
+			"description": "Kompletní detailing interiéru včetně hloubkového extrakčního tepování sedaček a koberců. Provádíme za vhodných podmínek pro vysušení.",
+			"features": [
+				"Vše z balíčku Detailní čištění interiéru",
+				"Hloubkové extrakční tepování textilních sedadel, koberců a kufru",
+				"Odstranění skvrn, zažrané špíny a zápachu z textilu",
+				"Šetrné čištění a výživa kožených sedadel (u koženého interiéru)",
+				"Důkladné vyčištění kolejnic sedadel, pedálů a podlahy",
+				"Časová náročnost: cca 4-5 hodin"
+			],
+			"duration": 300,
+			"price": 2090,
+			"active": true
+		},
+		{
+			"id": "sale-preparation",
+			"name": "Kompletní péče o interiér a světlomety",
+			"description": "Zvýhodněný balíček pro maximální obnovu vozu nebo přípravu auta k prodeji. Úspora oproti jednotlivým službám.",
+			"features": [
+				"Kompletní hloubkové čištění interiéru včetně tepování",
+				"Renovace a strojní leštění obou předních světlometů s UV ochranou",
+				"Detailní vyčištění mezidveřních prostorů a zavazadlového prostoru",
+				"Sada fotografií Před / Po pro váš inzerát při prodeji vozu",
+				"Časová náročnost: cca 5-6 hodin"
+			],
+			"duration": 360,
+			"price": 2690,
+			"active": false
+		},
+		{
+			"id": "headlight-polishing",
+			"name": "Renovace a leštění světlometů",
+			"description": "Vícekrokové broušení, leštění a UV ochrana zažloutlých předních světlometů pro lepší vzhled i svítivost v noci. Cena za pár.",
+			"features": [
+				"Důkladné maskování okolního laku proti poškození",
+				"Vícekrokové broušení a odstranění zažloutlé zoxidované vrstvy",
+				"Strojní leštění do dokonalé čirosti",
+				"Aplikace ochranného nátěru proti UV záření",
+				"Časová náročnost: cca 1-1,5 hodiny"
+			],
+			"duration": 90,
+			"price": 890,
+			"active": true
+		},
+		{
+			"id": "upholstery-cleaning",
+			"name": "Tepování jednotlivých sedadel",
+			"description": "Lokální hloubkové čištění textilních sedadel profesionálním extraktorem. Cena je za 1 sedadlo (minimální objednávka 700 Kč).",
+			"features": [
+				"Hloubkové extrakční tepování vybraných textilních sedadel",
+				"Odstranění skvrn od nápojů, jídla a běžného znečištění",
+				"Šetrná chemie Koch Chemie bezpečná pro všechny druhy textilu",
+				"Minimální hodnota objednávky při výjezdu je 700 Kč",
+				"Časová náročnost: cca 20-30 minut / sedadlo"
+			],
+			"duration": 30,
+			"price": 350,
+			"active": true
+		},
+		{
+			"id": "engine-bay-cleaning",
+			"name": "Čištění motorového prostoru",
+			"description": "Šetrné suché/parní čištění a konzervace plastů motorového prostoru po individuální domluvě.",
+			"features": [
+				"Bezpečné zakrytí citlivých elektronických částí",
+				"Šetrné odstranění prachu, mastnoty a listí",
+				"Impregnace plastových krytů a hadic (matný nelepivý povrch)"
+			],
+			"duration": 120,
+			"price": 990,
+			"active": false
+		}
+	],
+	"carTypes": [
+		{
+			"id": "small",
+			"name": "Malá a kompaktní auta (Hatchback)",
+			"examples": "Škoda Fabia, Scala, VW Golf, Polo, Hyundai i30, Kia Ceed, Ford Focus",
+			"multiplier": 1.0
+		},
+		{
+			"id": "middle",
+			"name": "Střední třída, Sedan a Kombi",
+			"examples": "Škoda Octavia, Superb, VW Passat, Audi A4/A6, BMW řady 3/5, Volvo V60/V90",
+			"multiplier": 1.15
+		},
+		{
+			"id": "suv",
+			"name": "SUV a Crossovery (5 míst)",
+			"examples": "Škoda Kamiq, Karoq, Kodiaq (5 míst), VW Tiguan, Touareg, Hyundai Tucson, BMW X3/X5",
+			"multiplier": 1.25
+		},
+		{
+			"id": "mpv",
+			"name": "7místná SUV a rodinná MPV",
+			"examples": "Škoda Kodiaq (7 míst), VW Sharan, Touran, Ford Galaxy, Seat Alhambra",
+			"multiplier": 1.35
+		},
+		{
+			"id": "van",
+			"name": "Dodávky a mikrobusy (8-9 míst)",
+			"examples": "VW Transporter, Multivan, Caravelle, Mercedes Vito / V-Class, Ford Transit",
+			"multiplier": 1.5
+		}
+	],
+	"homeServices": [
+		{
+			"id": "sofa-2",
+			"name": "Dvoumístná sedačka",
+			"description": "Hloubkové čištění dvoumístné sedačky.",
+			"price": 900,
+			"duration": 60,
+			"category": "sofas"
+		},
+		{
+			"id": "sofa-3",
+			"name": "Trojmístná sedačka",
+			"description": "Hloubkové čištění trojmístné sedačky.",
+			"price": 1200,
+			"duration": 90,
+			"category": "sofas"
+		},
+		{
+			"id": "sofa-corner",
+			"name": "Rohová sedačka",
+			"description": "Hloubkové čištění rohové sedačky.",
+			"price": 1500,
+			"duration": 120,
+			"category": "sofas"
+		},
+		{
+			"id": "armchair",
+			"name": "Křeslo",
+			"description": "Čištění čalouněného křesla.",
+			"price": 450,
+			"duration": 35,
+			"category": "furniture"
+		},
+		{
+			"id": "mattress-single",
+			"name": "Jednolůžková matrace",
+			"description": "Hloubkové čištění matrace.",
+			"price": 600,
+			"duration": 45,
+			"category": "mattresses"
+		},
+		{
+			"id": "mattress-double",
+			"name": "Dvoulůžková matrace",
+			"description": "Hloubkové čištění dvoulůžkové matrace.",
+			"price": 900,
+			"duration": 75,
+			"category": "mattresses"
+		},
+		{
+			"id": "chair",
+			"name": "Čalouněná židle",
+			"description": "Čištění jednoho čalouněného sedáku.",
+			"price": 150,
+			"duration": 15,
+			"category": "furniture"
+		}
+	]
 }
