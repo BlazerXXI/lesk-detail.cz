@@ -143,58 +143,112 @@
 		{
 			"id": "sofa-2",
 			"name": "Dvoumístná sedačka",
-			"description": "Hloubkové čištění dvoumístné sedačky.",
+			"description": "Důkladné čištění dvoumístné sedačky pro svěží a čistý vzhled.",
+			"features": [
+				"Hloubkové extrakční čištění čalounění",
+				"Odstranění běžných nečistot, prachu a skvrn",
+				"Profesionální čisticí prostředky Koch Chemie",
+				"Ošetření celého čalouněného povrchu",
+				"Doba čištění: přibližně 60 minut"
+			],
 			"price": 900,
 			"duration": 60,
-			"category": "sofas"
+			"category": "sofas",
+			"active": true
 		},
 		{
 			"id": "sofa-3",
 			"name": "Trojmístná sedačka",
-			"description": "Hloubkové čištění trojmístné sedačky.",
+			"description": "Hloubkové čištění trojmístné sedačky s důrazem na odstranění nečistot a osvěžení textilu.",
+			"features": [
+				"Hloubkové extrakční čištění čalounění",
+				"Odstranění běžných nečistot, prachu a skvrn",
+				"Profesionální čisticí prostředky Koch Chemie",
+				"Ošetření celého čalouněného povrchu",
+				"Doba čištění: přibližně 90 minut"
+			],
 			"price": 1200,
 			"duration": 90,
-			"category": "sofas"
+			"category": "sofas",
+			"active": true
 		},
 		{
 			"id": "sofa-corner",
 			"name": "Rohová sedačka",
-			"description": "Hloubkové čištění rohové sedačky.",
+			"description": "Komplexní hloubkové čištění rohové sedačky včetně hůře dostupných míst.",
+			"features": [
+				"Hloubkové extrakční čištění čalounění",
+				"Odstranění běžných nečistot, prachu a skvrn",
+				"Profesionální čisticí prostředky Koch Chemie",
+				"Čištění sedacích ploch i hůře dostupných míst",
+				"Doba čištění: přibližně 120 minut"
+			],
 			"price": 1500,
 			"duration": 120,
-			"category": "sofas"
+			"category": "sofas",
+			"active": true
 		},
 		{
 			"id": "armchair",
 			"name": "Křeslo",
-			"description": "Čištění čalouněného křesla.",
+			"description": "Osvěžení a hloubkové čištění čalouněného křesla pro čistší a příjemnější posezení.",
+			"features": [
+				"Extrakční čištění čalounění",
+				"Odstranění prachu a běžných nečistot",
+				"Profesionální čisticí prostředky Koch Chemie",
+				"Doba čištění: přibližně 35 minut"
+			],
 			"price": 450,
 			"duration": 35,
-			"category": "furniture"
+			"category": "furniture",
+			"active": true
 		},
 		{
 			"id": "mattress-single",
 			"name": "Jednolůžková matrace",
-			"description": "Hloubkové čištění matrace.",
+			"description": "Hloubkové čištění matrace pro svěžejší a hygieničtější prostředí pro spánek.",
+			"features": [
+				"Extrakční čištění povrchu matrace",
+				"Odstranění prachu, potu a běžných nečistot",
+				"Profesionální čisticí prostředky Koch Chemie",
+				"Čištění dostupných ploch matrace",
+				"Doba čištění: přibližně 45 minut"
+			],
 			"price": 600,
 			"duration": 45,
-			"category": "mattresses"
+			"category": "mattresses",
+			"active": true
 		},
 		{
 			"id": "mattress-double",
 			"name": "Dvoulůžková matrace",
-			"description": "Hloubkové čištění dvoulůžkové matrace.",
+			"description": "Důkladné čištění dvoulůžkové matrace pro příjemnější a svěžejší spánek.",
+			"features": [
+				"Extrakční čištění povrchu matrace",
+				"Odstranění prachu, potu a běžných nečistot",
+				"Profesionální čisticí prostředky Koch Chemie",
+				"Čištění dostupných ploch matrace",
+				"Doba čištění: přibližně 75 minut"
+			],
 			"price": 900,
 			"duration": 75,
-			"category": "mattresses"
+			"category": "mattresses",
+			"active": true
 		},
 		{
 			"id": "chair",
 			"name": "Čalouněná židle",
-			"description": "Čištění jednoho čalouněného sedáku.",
+			"description": "Rychlé a šetrné čištění čalouněného sedáku pro svěží vzhled židle.",
+			"features": [
+				"Extrakční čištění čalouněného sedáku",
+				"Odstranění prachu a běžných nečistot",
+				"Profesionální čisticí prostředky Koch Chemie",
+				"Doba čištění: přibližně 15 minut"
+			],
 			"price": 150,
 			"duration": 15,
-			"category": "furniture"
+			"category": "furniture",
+			"active": true
 		}
 	]
 }
