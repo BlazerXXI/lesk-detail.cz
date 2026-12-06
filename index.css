@@ -419,7 +419,12 @@ section {
 
 /* ---------- ABOUT ---------- */
 .about {
-	background: var(--paper);
+	background: var(--paper-2);
+}
+.section-title {
+	font-size: clamp(32px, 4vw, 50px);
+	color: var(--ink);
+	margin-bottom: 22px;
 }
 .about-grid {
 	display: grid;
@@ -2005,3 +2010,193 @@ footer {
 	margin: 0;
 	font-size: 14px;
 }
+
+.before-after {
+	background: var(--paper);
+}
+.wrap {
+}
+.ba-grid {
+}
+.reveal {
+}
+.ba-slider {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: 12px;
+	background: #222;
+	--split: 50%;
+}
+
+.ba-before img,
+.ba-after img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.ba-after {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.ba-before {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 0 0 calc(var(--split)));
+}
+
+.ba-divider {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--split);
+	width: 3px;
+	background: white;
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+.ba-divider::after {
+	content: "↔";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: white;
+	color: #222;
+	font-size: 23px;
+	box-shadow: 0 2px 12px #0005;
+}
+
+.ba-label {
+	position: absolute;
+	top: 14px;
+	padding: 7px 12px;
+	color: white;
+	background: #111b;
+	border-radius: 5px;
+	font-size: 12px;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+.ba-label-before {
+	left: 14px;
+}
+
+.ba-label-after {
+	right: 14px;
+}
+
+.ba-range {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+}
+
+.ba-range:focus-visible {
+	opacity: 0.02;
+	outline: 3px solid #e6a23c;
+	outline-offset: -3px;
+}
+
+/* Before / After gallery vehicle navigation */
+.ba-navigation {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 22px;
+	margin: 18px auto 0;
+	width: 100%;
+}
+
+.ba-car-info {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	min-width: 150px;
+	text-align: center;
+}
+
+.ba-car-info strong {
+	color: var(--ink);
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 19px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+}
+
+.ba-car-info span {
+	color: var(--muted);
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+
+.ba-nav-btn {
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	border: 1px solid rgba(18, 21, 26, 0.18);
+	border-radius: 50%;
+	background: var(--white);
+	color: var(--ink);
+	font: inherit;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ba-nav-btn:not(:disabled):hover {
+	border-color: var(--amber);
+	background: var(--amber);
+	color: var(--ink);
+}
+
+.ba-nav-btn:focus-visible {
+	outline: 3px solid var(--amber);
+	outline-offset: 3px;
+}
+
+.ba-nav-btn:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+	.ba-navigation {
+		gap: 14px;
+		margin-top: 14px;
+	}
+
+	.ba-nav-btn {
+		width: 38px;
+		height: 38px;
+		font-size: 25px;
+	}
+
+	.ba-car-info {
+		min-width: 130px;
+	}
+
+	.ba-car-info strong {
+		font-size: 17px;
+	}
+}
+

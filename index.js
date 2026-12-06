@@ -51,6 +51,96 @@ const observeReveals = (root = document) => {
 		revealObserver.observe(element);
 	});
 };
+
+// Before / After gallery + switching between vehicles
+// Add each new vehicle to galleryCars with its real image filenames.
+document.querySelectorAll(".ba-slider").forEach((slider) => {
+	const range = slider.querySelector(".ba-range");
+	const beforeImage = slider.querySelector(".ba-after img");
+	const afterImage = slider.querySelector(".ba-before img");
+	const gallery = slider.closest(".ba-grid")?.querySelector(".ba-navigation");
+	const previousButton = gallery?.querySelector("[data-ba-prev]");
+	const nextButton = gallery?.querySelector("[data-ba-next]");
+	const carName = gallery?.querySelector("[data-ba-name]");
+	const counter = gallery?.querySelector("[data-ba-counter]");
+
+	// The current HTML already contains the ŠKODA KAROQ photo pair.
+	// Keep the before image on the left and the after image on the right.
+	const galleryCars = [
+		{
+			name: "ŠKODA KAROQ",
+			before: "./images/karoq_bf.jpg",
+			after: "./images/karoq_ft.jpg",
+			beforeAlt: "Interiér vozu ŠKODA KAROQ před čištěním",
+			afterAlt: "Interiér vozu ŠKODA KAROQ po čištění",
+		},
+		{
+			name: "ŠKODA KAROQ",
+			before: "./images/karoq_trunk_bf.jpg",
+			after: "./images/karoq_trunk_ft.jpg",
+			beforeAlt: "Interiér vozu ŠKODA KAROQ před čištěním",
+			afterAlt: "Interiér vozu ŠKODA KAROQ po čištění",
+		},
+		{
+			name: "ŠKODA OCTAVIA III",
+			before: "./images/octavia_3_bf.jpg",
+			after: "./images/octavia_3_ft.jpg",
+			beforeAlt: "Interiér vozu ŠKODA OCTAVIA III před čištěním",
+			afterAlt: "Interiér vozu ŠKODA OCTAVIA III po čištění",
+		},
+		{
+			name: "ŠKODA OCTAVIA III",
+			before: "./images/octavia_3_inside_bf.jpg",
+			after: "./images/octavia_3_inside_ft.jpg",
+			beforeAlt: "Interiér vozu ŠKODA OCTAVIA III před čištěním",
+			afterAlt: "Interiér vozu ŠKODA OCTAVIA III po čištění",
+		},
+		{
+			name: "Porsche Cayenne",
+			before: "./images/porshe_cayenne_hlf.jpg",
+			after: "./images/porshe_cayenne_ft.jpg",
+			beforeAlt: "Interiér vozu Porsche Cayenne před čištěním",
+			afterAlt: "Interiér vozu Porsche Cayenne po čištění",
+		},
+	];
+
+	if (!range || !beforeImage || !afterImage) return;
+
+	let activeCar = 0;
+
+	const updateSlider = () => {
+		slider.style.setProperty("--split", `${range.value}%`);
+	};
+
+	const showCar = (index) => {
+		if (!galleryCars.length) return;
+
+		activeCar = (index + galleryCars.length) % galleryCars.length;
+		const car = galleryCars[activeCar];
+
+		beforeImage.src = car.before;
+		beforeImage.alt = car.beforeAlt || `${car.name} — před čištěním`;
+		afterImage.src = car.after;
+		afterImage.alt = car.afterAlt || `${car.name} — po čištění`;
+
+		range.value = "50";
+		updateSlider();
+
+		if (carName) carName.textContent = car.name;
+		if (counter)
+			counter.textContent = `${activeCar + 1} / ${galleryCars.length}`;
+
+		const canSwitch = galleryCars.length > 1;
+		if (previousButton) previousButton.disabled = !canSwitch;
+		if (nextButton) nextButton.disabled = !canSwitch;
+	};
+
+	range.addEventListener("input", updateSlider);
+	previousButton?.addEventListener("click", () => showCar(activeCar - 1));
+	nextButton?.addEventListener("click", () => showCar(activeCar + 1));
+
+	showCar(0);
+});
 observeReveals();
 
 // ========================================
