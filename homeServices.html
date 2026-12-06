@@ -2,7 +2,7 @@
 <html lang="cs">
 	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 	<script src="index.js" defer></script>
-	<link rel="stylesheet" href="homeServices.css" />
+	<link rel="stylesheet" href="index.css" />
 	<head>
 		<script
 			async
@@ -63,10 +63,13 @@
 		<header id="site-header">
 			<div class="wrap nav">
 				<a href="#top" class="logo" aria-label="LeskDetail — domů">
-					<span class="logo-mark">LD</span>
-					<span class="logo-text"
-						>LeskDetail<small>Čištění čalounění</small></span
-					>
+					<img
+						class="logo-image"
+						src="./images/logo_detail.svg"
+						alt="LeskDetail logo"
+						width="100"
+						height="50"
+					/><small>Čištění čalounění</small>
 				</a>
 				<ul class="nav-links" id="nav-links">
 					<li><a href="#o-nas">O nás</a></li>
@@ -74,7 +77,7 @@
 					<li><a href="#ceny">Ceny</a></li>
 					<li><a href="#book">Objednat</a></li>
 					<li><a href="#kontakt">Kontakt</a></li>
-					<!-- <li><a href="homeServices.html">Čištění domácnosti</a></li> -->
+					<li><a href="./">Detailing vozidel</a></li>
 				</ul>
 				<div class="nav-cta">
 					<a href="tel:+420734676271" class="nav-phone">+420 734 676 271</a>
@@ -120,8 +123,7 @@
 					</div>
 					<h1>Čistá sedačka, která <em>voní novotou</em></h1>
 					<p class="lead">
-						Hloubkové tepování sedaček, křesel, matrací a čalouněného nábytku
-						přímo u vás doma. Přivezeme profesionální techniku i čisticí
+						Hloubkové tepování přímo u vás doma. Přivezeme profesionální techniku i čisticí
 						prostředky — vy se nemusíte o nic starat.
 					</p>
 					<div class="hero-actions">
@@ -780,11 +782,14 @@
 		<footer>
 			<div class="wrap">
 				<div class="foot-top">
-					<a href="#top" class="logo" aria-label="LeskDetail">
-						<span class="logo-mark">LD</span>
-						<span class="logo-text"
-							>LeskDetail<small>Čištění čalounění</small></span
-						>
+					<a href="#top" class="logo" aria-label="LeskDetail — domů">
+						<img
+							class="logo-image"
+							src="./images/logo_detail.svg"
+							alt="LeskDetail logo"
+							width="100"
+							height="50"
+						/><small>Čištění čalounění</small>
 					</a>
 					<div class="foot-links">
 						<a href="#o-nas">O nás</a>
@@ -794,11 +799,20 @@
 						<a href="#faq">FAQ</a>
 						<a href="#book">Rezervovat</a>
 						<a href="#kontakt">Kontakt</a>
+						<a href="./">Detailing vozidel</a>
 					</div>
 				</div>
 				<div class="foot-bottom">
+					<!-- info o ICO -->
+					<div class="ico-info">
+						<span>Ruslan Karliuk</span><br />
+						<span>IČO: 30284864</span><br />
+						<span
+							>Artura Krause 2369, 530 02, Pardubice - Zelené Předměstí</span
+						>
+					</div>
 					<span
-						>© <span id="year">2026</span> LeskDetail — mobilní detailing
+						>© <span id="year">2026</span> LeskDetail — čištění čalounění
 						Pardubice a okolí</span
 					>
 					<span>Vytvořeno s důrazem na detail.</span>
