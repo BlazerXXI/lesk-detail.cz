@@ -644,8 +644,37 @@
 					</div>
 
 					<div class="field">
-						<label for="place">Místo výjezdu</label>
-						<input type="text" id="place" name="city" placeholder="Pardubice" />
+						<label for="place">Ulice a číslo popisné *</label>
+						<input
+							type="text"
+							id="place"
+							name="address"
+							required
+							autocomplete="street-address"
+							placeholder="Např. Třída Míru 100"
+						/>
+					</div>
+					<div class="field-row">
+						<div class="field">
+							<label for="address-city">Město *</label>
+							<input
+								type="text"
+								id="address-city"
+								name="city"
+								required
+								autocomplete="address-level2"
+								placeholder="Pardubice"
+							/>
+						</div>
+						<div class="field">
+							<label for="address-extra">upřesnění</label>
+							<input
+								type="text"
+								id="address-extra"
+								name="addressExtra"
+								placeholder="Např. vjezd do dvora, garáž, parkoviště"
+							/>
+						</div>
 					</div>
 					<div class="field">
 						<label for="message">Zpráva</label>
@@ -817,7 +846,7 @@
 						<a href="#ceny">Ceny</a>
 						<a href="#oblast">Oblast</a>
 						<a href="#faq">FAQ</a>
-						<a href="#book">rezervovat</a>
+						<a href="#book">Rezervovat</a>
 						<a href="#kontakt">Kontakt</a>
 					</div>
 				</div>

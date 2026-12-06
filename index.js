@@ -58,6 +58,7 @@ observeReveals();
 // ========================================
 
 let catalog = [];
+let homeServices = [];
 let carTypes = [];
 
 const selectedServices = new Map();
@@ -214,59 +215,7 @@ function updateTotalPrice() {
 function renderServiceCheckboxes() {
 	if (!serviceCheckboxes) return;
 
-	serviceCheckboxes.innerHTML = catalog
-		.filter((item) => item.active)
-		.map(
-			(item) => `
-				<label class="service-checkbox">
-					<input
-						type="checkbox"
-						value="${item.id}"
-						data-name="${item.name}"
-						data-price="${item.price}"
-						${selectedServices.has(item.id) ? "checked" : ""}
-					>
-
-					<span>
-						<strong>${item.name}</strong>
-						<small>${formatStartingPrice(getFinalPrice(item.price))}</small>
-					</span>
-				</label>
-			`,
-		)
-		.join("");
-
-	updateServiceDropdownLabel();
-}
-
-// Synchronize checkboxes with selectedServices
-function syncServiceCheckboxes() {
-	if (!serviceCheckboxes) return;
-
-	serviceCheckboxes
-		.querySelectorAll('input[type="checkbox"]')
-		.forEach((input) => {
-			input.checked = selectedServices.has(input.value);
-
-			const service = catalog.find((item) => item.id === input.value);
-
-			const priceElement = input.closest("label")?.querySelector("small");
-
-			if (service && priceElement) {
-				priceElement.innerHTML = formatStartingPrice(
-					getFinalPrice(service.price),
-				);
-			}
-		});
-
-	updateServiceDropdownLabel();
-}
-
-// Render service checkboxes
-function renderServiceCheckboxes() {
-	if (!serviceCheckboxes) return;
-
-	serviceCheckboxes.innerHTML = catalog
+	serviceCheckboxes.innerHTML = (isHomeServices ? homeServices : catalog)
 		.filter((item) => item.active)
 		.map(
 			(item) => `
@@ -293,6 +242,8 @@ function renderServiceCheckboxes() {
 	updateServiceDropdownLabel();
 }
 
+const isHomeServices = document.URL.includes("homeServices.html");
+
 // Synchronize checkboxes with selectedServices
 
 function syncServiceCheckboxes() {
@@ -303,7 +254,9 @@ function syncServiceCheckboxes() {
 		.forEach((input) => {
 			input.checked = selectedServices.has(input.value);
 
-			const service = catalog.find((item) => item.id === input.value);
+			const service = (isHomeServices ? homeServices : catalog).find(
+				(item) => item.id === input.value,
+			);
 			const priceElement = input.closest("label")?.querySelector("small");
 
 			if (service && priceElement) {
@@ -463,6 +416,7 @@ fetch("./data.json")
 	})
 	.then((data) => {
 		catalog = Array.isArray(data.catalog) ? data.catalog : [];
+		homeServices = Array.isArray(data.homeServices) ? data.homeServices : [];
 		carTypes = Array.isArray(data.carTypes) ? data.carTypes : [];
 
 		// VEHICLE TYPES
@@ -486,7 +440,7 @@ fetch("./data.json")
 		const featuresContainer = document.querySelector("#svc");
 
 		if (featuresContainer) {
-			catalog
+			(!homeServices ? catalog : homeServices)
 				.filter((item) => item.active)
 				.forEach((item, index) => {
 					const count = index + 1;
@@ -494,22 +448,19 @@ fetch("./data.json")
 					featuresContainer.insertAdjacentHTML(
 						"beforeend",
 						`
-                        <article class="svc reveal">
-                            <span class="svc-num">
-                                ${count < 10 ? "0" + count : count}
-                            </span>
-                            <h3>${item.name}</h3>
-                            <p>${item.description}</p>
-                            <ul>
-                                ${(item.features || [])
-																	.map((feature) => `<li>${feature}</li>`)
-																	.join("")}
-                            </ul>
-                        </article>
-                        `,
+													<article class="svc reveal">
+															<span class="svc-num">
+																	${count < 10 ? "0" + count : count}
+															</span>
+															<h3>${item.name}</h3>
+															<p>${item.description}</p>
+															<ul>
+																	${(item.features || []).map((feature) => `<li>${feature}</li>`).join("")}
+															</ul>
+													</article>
+													`,
 					);
 				});
-
 			observeReveals(featuresContainer);
 		}
 
@@ -517,7 +468,7 @@ fetch("./data.json")
 		const priceContainer = document.querySelector("#services");
 
 		if (priceContainer) {
-			catalog
+			(!isHomeServices ? catalog : homeServices)
 				.filter((item) => item.active)
 				.forEach((item) => {
 					priceContainer.insertAdjacentHTML(
@@ -560,10 +511,9 @@ fetch("./data.json")
                         `,
 					);
 				});
-
-			observeReveals(priceContainer);
 		}
 
+		observeReveals(priceContainer);
 		updateTotalPrice();
 		syncSelectedButtons();
 		loadBookingSlots();
@@ -700,8 +650,8 @@ if (mapElement && typeof L !== "undefined") {
 			"coverage=" +
 			encodeURIComponent(city) +
 			"; max-age=31536000; path=/; SameSite=Lax";
-		const place = document.getElementById("place");
-		if (place) place.value = city;
+		const addressCity = document.getElementById("address-city");
+		if (addressCity) addressCity.value = city;
 	};
 
 	const updateCitySelection = () => {
@@ -807,9 +757,13 @@ function getLocalDateString(date) {
 }
 
 function getBookingParameters() {
+	const serviceIds = Array.from(selectedServices.keys()).sort();
+
 	return {
-		carTypeId: carTypeFormSelect?.value || "",
-		serviceIds: Array.from(selectedServices.keys()).sort(),
+		bookingType: isHomeServices ? "home" : "car",
+		carTypeId: isHomeServices ? "" : carTypeFormSelect?.value || "",
+		serviceIds,
+		serviceQuantities: Object.fromEntries(serviceIds.map((id) => [id, 1])),
 	};
 }
 
@@ -847,7 +801,9 @@ function renderCombinationDetails(combination) {
 
 	if (bookingCombinationSummary) {
 		const names = combination.serviceIds.map((id) => {
-			const service = catalog.find((item) => item.id === id);
+			const service = (isHomeServices ? homeServices : catalog).find(
+				(item) => item.id === id,
+			);
 			return service?.name || id;
 		});
 
@@ -983,33 +939,50 @@ function renderBookingCalendar() {
 async function loadBookingSlots() {
 	if (!bookingCalendar || !bookingDate || !bookingTime) return;
 
-	const { carTypeId, serviceIds } = getBookingParameters();
+	const { bookingType, carTypeId, serviceIds, serviceQuantities } =
+		getBookingParameters();
 
 	const month = [
 		currentMonth.getFullYear(),
 		String(currentMonth.getMonth() + 1).padStart(2, "0"),
 	].join("-");
 
-	// if (!carTypeId || serviceIds.length === 0) {
-	// 	availableDates.clear();
-	// 	availableCombinationsByDate = {};
-	// 	bookingDate.value = "";
-
-	// 	resetBookingTimes("Vyberte vozidlo a služby");
-
-	// 	if (bookingTimesContainer) {
-	// 		bookingTimesContainer.hidden = true;
-	// 	}
-
-	// 	renderBookingCalendar();
-	// 	return;
-	// }
-
 	if (bookingTimesContainer) {
 		bookingTimesContainer.hidden = false;
 	}
 
-	const cacheKey = `${month}|${carTypeId}|${serviceIds.join(",")}`;
+	// Если услуги ещё не выбраны, используем первую активную
+	// только для отображения доступных дней календаря.
+	const availableServices = bookingType === "home" ? homeServices : catalog;
+
+	const fallbackService = availableServices.find((item) => item.active);
+
+	const requestServiceIds = serviceIds.length
+		? serviceIds
+		: fallbackService
+			? [fallbackService.id]
+			: [];
+
+	const requestQuantities = serviceIds.length
+		? serviceQuantities
+		: Object.fromEntries(requestServiceIds.map((id) => [id, 1]));
+
+	if (!requestServiceIds.length) {
+		availableDates.clear();
+		availableCombinationsByDate = {};
+		resetBookingTimes("Vyberte prosím službu");
+		renderBookingCalendar();
+		return;
+	}
+
+	const cacheKey = [
+		month,
+		bookingType,
+		carTypeId,
+		JSON.stringify(requestServiceIds),
+		JSON.stringify(requestQuantities),
+	].join("|");
+
 	const requestId = ++monthRequestId;
 
 	try {
@@ -1018,23 +991,14 @@ async function loadBookingSlots() {
 		if (!monthData) {
 			bookingCalendar.classList.add("loading");
 
-			const emptyParams = new URLSearchParams({
+			const params = new URLSearchParams({
 				action: "month",
-				month: month,
-				serviceIds: JSON.stringify(["detailed-interior"]),
-				carTypeId: "middle",
+				month,
+				serviceIds: JSON.stringify(requestServiceIds),
+				carTypeId: carTypeId || (bookingType === "car" ? "middle" : ""),
+				bookingType,
+				serviceQuantities: JSON.stringify(requestQuantities),
 			});
-
-			let params = new URLSearchParams({
-				action: "month",
-				month: month,
-				serviceIds: JSON.stringify(serviceIds),
-				carTypeId: carTypeId,
-			});
-
-			if (!carTypeId || serviceIds.length === 0) {
-				params = emptyParams;
-			}
 
 			const response = await fetch(`${BOOKING_API_URL}?${params.toString()}`);
 
@@ -1114,11 +1078,11 @@ function loadSelectedDateSlots() {
 
 	const notice = document.getElementById("booking-combination-notice");
 
-	if (!carTypeId || serviceIds.length === 0) {
+	if (serviceIds.length === 0) {
 		if (notice) {
 			notice.hidden = false;
 			notice.innerHTML = `
-				<strong>Vyberte prosím třídu vozidla a alespoň jednu službu</strong>
+				<strong>Vyberte prosím ${!isHomeServices && !carTypeId ? "třídu vozidla a " : ""}alespoň jednu službu</strong>
 			`;
 		}
 
@@ -1127,13 +1091,21 @@ function loadSelectedDateSlots() {
 	} else if (!exactCombination) {
 		if (notice) {
 			notice.hidden = false;
-			notice.innerHTML = `
-				<strong>Všechny vybrané služby se bohužel nevejdou do jednoho dne.</strong>
-				<p>Pro tento den není dostatek času na provedení všech vybraných služeb. Zkuste prosím vybrat jiný den nebo jiné služby.</p>
-			`;
+
+			notice.innerHTML = isHomeServices
+				? `
+                <strong>Pro vybraný den není dostupný termín pro všechny služby.</strong>
+                <p>Zkuste prosím vybrat jiný den nebo menší počet položek.</p>
+              `
+				: `
+                <strong>Všechny vybrané služby se bohužel nevejdou do jednoho dne.</strong>
+                <p>Pro tento den není dostatek času na provedení všech vybraných služeb. Zkuste prosím vybrat jiný den nebo jiné služby.</p>
+              `;
 		}
 
-		resetBookingTimes("Vyberte prosím jiný den");
+		resetBookingTimes(
+			isHomeServices ? "Vyberte prosím jiný den" : "Vyberte prosím jiný den",
+		);
 		return;
 	}
 
@@ -1189,11 +1161,10 @@ function showFormStatus(message) {
 	formStatus.classList.add("show");
 }
 
-var citySelect = selectedCity;
-var placeInput = document.getElementById("place");
+const addressCity = document.getElementById("address-city");
 
-if (citySelect && placeInput) {
-	placeInput.value = citySelect;
+if (addressCity) {
+	addressCity.value = selectedCity;
 }
 
 if (form) {
@@ -1206,17 +1177,36 @@ if (form) {
 		const date = bookingDate?.value || "";
 		const time = bookingTime?.value || "";
 		const carTypeId = carTypeFormSelect?.value || "";
-		const place = placeInput?.value.trim() || "";
+		const bookingType = isHomeServices ? "home" : "car";
+		const address = form.elements.namedItem("address")?.value.trim() || "";
+
+		const city = form.elements.namedItem("city")?.value.trim() || "";
+
+		const addressExtra =
+			form.elements.namedItem("addressExtra")?.value.trim() || "";
 		const message = form.elements.namedItem("message")?.value.trim() || "";
 		const serviceIds = Array.from(selectedServices.keys());
+		const serviceQuantities = Object.fromEntries(
+			serviceIds.map((id) => [id, 1]),
+		);
 
 		if (!name || !phone) {
 			showFormStatus("Vyplňte prosím jméno a telefon.");
 			return;
 		}
 
-		if (!carTypeId) {
+		if (!isHomeServices && !carTypeId) {
 			showFormStatus("Vyberte prosím třídu vozidla.");
+			return;
+		}
+
+		if (!address) {
+			showFormStatus("Vyplňte prosím ulici a číslo popisné.");
+			return;
+		}
+
+		if (!city) {
+			showFormStatus("Vyplňte prosím město.");
 			return;
 		}
 
@@ -1230,20 +1220,23 @@ if (form) {
 			return;
 		}
 
-		const note = [place ? "Místo výjezdu: " + place : "", message]
-			.filter(Boolean)
-			.join("\n\n");
+		const note = message;
 
 		const payload = {
-			name: name,
-			phone: phone,
-			email: email,
+			name,
+			phone,
+			email,
 			vehicle: "",
-			note: note,
-			date: date,
-			time: time,
-			serviceIds: serviceIds,
-			carTypeId: carTypeId,
+			note,
+			date,
+			time,
+			serviceIds,
+			serviceQuantities,
+			bookingType,
+			carTypeId: isHomeServices ? "" : carTypeId,
+			address,
+			city,
+			addressExtra,
 		};
 
 		const submitButton = form.querySelector('[type="submit"]');
@@ -1334,8 +1327,8 @@ if (form) {
 			updateTotalPrice();
 			syncSelectedButtons();
 
-			if (citySelect && placeInput) {
-				placeInput.value = citySelect;
+			if (addressCity) {
+				addressCity.value = selectedCity;
 			}
 
 			if (bookingTime) {
