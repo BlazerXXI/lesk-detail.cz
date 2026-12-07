@@ -1,107 +1,455 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="googlebot" content="noindex, nofollow, noarchive">
-  <meta name="description" content="Private airport transfer booking to Prague Airport.">
-  <title>Airport Transfer | Prague Airport</title>
-  <link rel="stylesheet" href="airport-transfer.css">
-  <script src="airport-transfer.js" defer></script>
-</head>
-<body>
-  <main class="page">
-    <header class="hero">
-      <div class="eyebrow">PRIVATE TRANSFER</div>
-      <h1><span id="hero-pickup-city">Vysoké Mýto</span> <b>→</b> Prague Airport</h1>
-      <p class="lead">Book your ride to Václav Havel Airport Prague. Choose your date and an available departure time below.</p>
-      <div class="route">
-        <span>Pickup</span><strong id="route-pickup-city">Vysoké Mýto</strong>
-        <span class="route-arrow">→</span><span>Drop-off</span><strong>Prague Airport (PRG)</strong>
-      </div>
-    </header>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow, noarchive" />
+		<meta name="googlebot" content="noindex, nofollow, noarchive" />
+		<meta
+			name="description"
+			content="Private airport transfer booking to Prague Airport."
+		/>
+		<link rel="icon" type="image/jpg" sizes="48x48" href="./images/logo.jpg" />
 
-    <section class="pricing" aria-labelledby="price-title">
-      <h2 id="price-title">Fixed transfer prices</h2>
-<div class="price-grid">
-  <button type="button" class="price-card" data-passengers="1" aria-pressed="true">
-    <div class="people">1–2 passengers</div>
-    <div class="price">2,500 <small>CZK</small></div>
-    <p>Up to 3 large suitcases</p>
-  </button>
+		<title>Airport Transfer | Prague Airport</title>
+		<link rel="stylesheet" href="airport-transfer.css" />
+		<script src="airport-transfer.js" defer></script>
+	</head>
+	<body>
+		<main class="page">
+			<header class="hero">
+				<div class="eyebrow">PRIVATE TRANSFER</div>
+				<h1 class="route-display" data-route-display>
+					Vysoké Mýto → Prague Airport (PRG)
+				</h1>
+				<p class="lead">
+					Book your ride to Václav Havel Airport Prague. Choose your date and an
+					available departure time below.
+				</p>
 
-  <button type="button" class="price-card" data-passengers="3" aria-pressed="false">
-    <div class="people">3 passengers</div>
-    <div class="price">3,000 <small>CZK</small></div>
-    <p>Up to 3 large suitcases</p>
-  </button>
+				<div class="route">
+					<div class="transfer-route">
+						<div class="route-field">
+							<label for="route-from">FROM</label>
+							<input
+								id="route-from"
+								type="text"
+								value="Vysoké Mýto"
+								name="city"
+								autocomplete="on"
+								placeholder="Pickup location"
+								required
+							/>
+						</div>
 
-  <button type="button" class="price-card" data-passengers="4" aria-pressed="false">
-    <div class="people">4 passengers</div>
-    <div class="price">4,000 <small>CZK</small></div>
-    <p>Up to 4 large suitcases</p>
-  </button>
-</div>
-      <p class="price-note">The price is for the whole car, not per person. Please select the correct number of passengers and large suitcases.</p>
-    </section>
+						<button
+							type="button"
+							class="route-swap"
+							data-swap-route
+							aria-label="Swap departure and destination"
+							title="Swap direction"
+						>
+							⇄
+						</button>
 
-    <section class="booking">
-      <h2>Book your transfer</h2>
-      <p class="sub">The calendar displays available departure times. Your request will be confirmed after we contact you.</p>
-      <form id="transfer-form" novalidate>
-        <div class="fields two">
-          <label>Full name *<input name="name" type="text" autocomplete="name" required placeholder="Your full name"></label>
-          <label>Phone number with WhatsApp *<input name="phone" type="tel" autocomplete="tel" required placeholder="+63 / +420 ..."></label>
-        </div>
-        <div class="fields two">
-          <label>Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-          <label>Number of passengers *
-            <select id="passengers" name="passengers" required>
-              <option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option>
-            </select>
-          </label>
-        </div>
-        <div class="fields two">
-          <label>Large suitcases *
-            <select id="luggage" name="luggage" required><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
-            <span class="hint" id="luggage-hint">Maximum 3 large suitcases.</span>
-          </label>
-          <div class="price-total"><span>Your fixed price</span><strong id="price-value">2,500 CZK</strong></div>
-        </div>
+						<div class="route-field">
+							<label for="route-to">TO</label>
+							<input
+								id="route-to"
+								type="text"
+								value="Prague Airport (PRG)"
+								autocomplete="off"
+								placeholder="Destination"
+								required
+							/>
+						</div>
+					</div>
 
-        <div class="calendar-panel">
-          <h3>Select departure date</h3>
-          <div id="calendar" class="calendar" aria-live="polite"><p class="loading">Loading available dates…</p></div>
-          <input type="hidden" name="date" id="booking-date">
-          <label class="time-label">Available departure time *
-            <select name="time" id="booking-time" required disabled><option value="">Please select a date first</option></select>
-          </label>
-          <p class="hint">Each transfer blocks 4 hours in the calendar. Departure times depend on the calendar's availability settings.</p>
-        </div>
+					<div class="route-display" data-route-display>
+						Vysoké Mýto → Prague Airport (PRG)
+					</div>
+				</div>
+			</header>
 
-        <div class="fields two">
-          <label>Pickup city / town *<input id="pickup-city" name="city" type="text" required value="Vysoké Mýto" placeholder="City or town"></label>
-          <label>Pickup street and house number<input id="pickup-address" name="address" type="text" placeholder="Street, building number"></label>
-        </div>
-        <div class="fields">
-          <label>Pickup details (optional)<input name="addressExtra" type="text" placeholder="Hotel, dormitory, entrance, meeting point, etc."></label>
-        </div>
-        <label>Additional information (optional)
-          <textarea name="message" rows="3" placeholder="Flight number, preferred pickup details, child seats, or other requests…"></textarea>
-        </label>
+			<section class="pricing" aria-labelledby="price-title">
+				<h2 id="price-title">Airport transfer services</h2>
 
-        <div class="summary">
-          <div><span>Route</span><strong id="summary-route">Vysoké Mýto → Prague Airport</strong></div>
-          <div><span>Passengers</span><strong id="summary-passengers">1</strong></div>
-          <div><span>Large suitcases</span><strong id="summary-luggage">0</strong></div>
-          <div class="summary-total"><span>Total price</span><strong id="summary-price">2,500 CZK</strong></div>
-        </div>
-        <button class="submit" id="submit-button" type="submit">Request transfer</button>
-        <p class="status" id="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-    <footer>Questions? Contact us by WhatsApp: <a href="https://wa.me/420734676271">+420 734 676 271</a></footer>
-  </main>
-</body>
+				<div class="price-grid">
+					<button
+						type="button"
+						class="price-card selected"
+						data-passengers="1,2"
+						data-luggage="2"
+						data-car="bmw"
+						data-base-price="2500"
+						aria-pressed="true"
+					>
+						<img
+							src="images/transfer/bmw.jfif"
+							alt="BMW 3 Series Touring"
+							class="vehicle-thumb"
+						/>
+						<div class="price-card-content">
+							<div class="card-top">
+								<div class="people">Standard Transfer</div>
+								<span class="car-tag">BMW E91</span>
+							</div>
+							<p class="passenger-info">
+								Recommended for 1-2 passengers / 2 large suitcases
+							</p>
+							<div class="price">
+								<span class="card-price-value">2,500</span>
+								<small>CZK</small>
+							</div>
+							<div class="vehicle-name">BMW 3 Series Touring</div>
+							<p>Private transfer · Fixed price</p>
+						</div>
+					</button>
+
+					<button
+						type="button"
+						class="price-card"
+						data-passengers="3"
+						data-luggage="3"
+						data-car="bmw"
+						data-base-price="3000"
+						aria-pressed="false"
+					>
+						<img
+							src="images/transfer/bmw.jfif"
+							alt="BMW 3 Series Touring"
+							class="vehicle-thumb"
+						/>
+						<div class="price-card-content">
+							<div class="card-top">
+								<div class="people">Group Transfer</div>
+								<span class="car-tag">BMW E91</span>
+							</div>
+							<p class="passenger-info">
+								Recommended for 3-4 passengers / 3 large suitcases
+							</p>
+							<div class="price">
+								<span class="card-price-value">3,000</span>
+								<small>CZK</small>
+							</div>
+							<div class="vehicle-name">BMW 3 Series Touring</div>
+							<p>Private transfer · Fixed price</p>
+						</div>
+					</button>
+
+					<button
+						type="button"
+						class="price-card"
+						data-passengers="4"
+						data-luggage="4"
+						data-car="skoda"
+						data-base-price="4000"
+						aria-pressed="false"
+					>
+						<img
+							src="images/transfer/skoda-scout.jfif"
+							alt="Škoda Octavia Scout"
+							class="vehicle-thumb"
+						/>
+						<div class="price-card-content">
+							<div class="card-top">
+								<div class="people">Large Group Transfer</div>
+								<span class="car-tag">Škoda Scout</span>
+							</div>
+							<p class="passenger-info">
+								Recommended for 4 passengers / 4 large suitcases
+							</p>
+							<div class="price">
+								<span class="card-price-value">4,000</span>
+								<small>CZK</small>
+							</div>
+							<div class="vehicle-name">Škoda Octavia Scout</div>
+							<p>Private transfer · Fixed price</p>
+						</div>
+					</button>
+				</div>
+				<div class="extra-service">
+					<h3>Travelling with luggage?</h3>
+					<p>
+						Select the number and size of your suitcases below. We will check
+						the available luggage space and confirm that everything fits before
+						accepting your booking.
+					</p>
+				</div>
+
+				<p class="price-note">
+					All prices are per vehicle. Prices include the recommended luggage
+					allowance. Additional charges may apply for luggage exceeding the
+					recommended allowance. Final luggage capacity is subject to
+					confirmation.
+				</p>
+			</section>
+
+			<section class="booking">
+				<h2>Book your transfer</h2>
+				<p class="sub">
+					The calendar displays available departure times. Your request will be
+					confirmed after we contact you.
+				</p>
+				<form id="transfer-form" novalidate>
+					<div class="fields">
+						<label>
+							Number of passengers *
+							<select id="passengers" name="passengers" required>
+								<option value="1" selected>1 passenger</option>
+								<option value="2">2 passengers</option>
+								<option value="3">3 passengers</option>
+								<option value="4">4 passengers</option>
+							</select>
+						</label>
+					</div>
+					<div class="fields luggage-fields">
+						<label>
+							Large suitcases (L / XL) *
+							<select id="large-luggage" name="largeLuggage" required>
+								<option value="0">0 suitcases</option>
+								<option value="1">1 large suitcase</option>
+								<option value="2">2 large suitcases</option>
+								<option value="3">3 large suitcases</option>
+								<option value="4">4 large suitcases</option>
+								<option value="5">5 large suitcases</option>
+							</select>
+							<span class="hint">Usually 65-80 cm in height.</span>
+						</label>
+
+						<label>
+							Small suitcases (S / M)
+							<select id="small-luggage" name="smallLuggage">
+								<option value="0">0 suitcases</option>
+								<option value="1">1 small suitcase</option>
+								<option value="2">2 small suitcases</option>
+								<option value="3">3 small suitcases</option>
+								<option value="4">4 small suitcases</option>
+								<option value="5">5 small suitcases</option>
+							</select>
+							<span class="hint">Cabin-size and medium suitcases.</span>
+						</label>
+
+						<label>
+							Hand luggage / Bags
+							<select id="hand-luggage" name="handLuggage">
+								<option value="0">0 bags</option>
+								<option value="1">1 bag</option>
+								<option value="2">2 bags</option>
+								<option value="3">3 bags</option>
+								<option value="4">4 bags</option>
+								<option value="5">5+ bags</option>
+							</select>
+							<span class="hint">Backpacks, handbags and travel bags.</span>
+						</label>
+
+						<label class="luggage-dimensions">
+							Largest suitcase dimensions (optional)
+							<input
+								type="text"
+								id="luggage-dimensions"
+								name="luggageDimensions"
+								placeholder="e.g. 75 × 50 × 30 cm"
+							/>
+							<span class="hint">
+								Please provide dimensions if travelling with XL luggage.
+							</span>
+						</label>
+					</div>
+
+					<p class="hint luggage-capacity-hint" id="luggage-capacity-hint">
+						Please declare all luggage before booking.
+					</p>
+
+					<div class="price-total">
+						<span>Your fixed transfer price</span>
+						<strong id="price-value">2,500 CZK</strong>
+					</div>
+
+					<div class="calendar-panel">
+						<h3>Select departure date</h3>
+						<div id="calendar" class="calendar" aria-live="polite">
+							<p class="loading">Loading available dates…</p>
+						</div>
+						<input type="hidden" name="date" id="booking-date" />
+						<label class="time-label"
+							>Available departure time *
+							<select name="time" id="booking-time" required disabled>
+								<option value="">Please select a date first</option>
+							</select>
+						</label>
+						<p class="hint">
+							Each transfer blocks 4 hours in the calendar. Departure times
+							depend on the calendar's availability settings.
+						</p>
+					</div>
+
+					<div class="fields">
+						<label>
+							Full name *
+							<input
+								name="name"
+								type="text"
+								required
+								autocomplete="name"
+								placeholder="First and last name"
+							/>
+						</label>
+
+						<label>
+							Phone number with WhatsApp *
+							<input
+								name="phone"
+								type="tel"
+								required
+								autocomplete="tel"
+								placeholder="+63 / +420 ..."
+							/>
+						</label>
+
+						<label>
+							Email (optional)
+							<input
+								name="email"
+								type="email"
+								autocomplete="email"
+								placeholder="you@example.com"
+							/>
+						</label>
+					</div>
+
+					<div class="fields two">
+						<label
+							>Pickup city / town *<input
+								id="pickup-city"
+								name="city"
+								value="Vysoké Mýto"
+								type="text"
+								required
+								readonly
+								placeholder="City or town"
+						/></label>
+						<label
+							>Pickup street and house number<input
+								id="pickup-address"
+								name="address"
+								type="text"
+								placeholder="Street, building number"
+						/></label>
+					</div>
+					<div class="fields">
+						<label
+							>Pickup details (optional)<input
+								name="addressExtra"
+								type="text"
+								placeholder="Hotel, dormitory, entrance, meeting point, etc."
+						/></label>
+					</div>
+					<label
+						>Additional information (optional)
+						<textarea
+							name="message"
+							rows="3"
+							placeholder="Flight number, preferred pickup details, child seats, or other requests…"
+						></textarea>
+					</label>
+
+					<div class="route-editor-bottom">
+						<h3>Your route</h3>
+						<p class="hint">You can also change your travel direction here.</p>
+
+						<div class="transfer-route">
+							<div class="route-field">
+								<label for="route-from-bottom">FROM</label>
+								<input
+									id="route-from-bottom"
+									type="text"
+									value="Vysoké Mýto"
+									placeholder="Pickup location"
+									required
+								/>
+							</div>
+
+							<button
+								type="button"
+								class="route-swap"
+								data-swap-route
+								aria-label="Swap departure and destination"
+								title="Swap direction"
+							>
+								⇄
+							</button>
+
+							<div class="route-field">
+								<label for="route-to-bottom">TO</label>
+								<input
+									id="route-to-bottom"
+									type="text"
+									value="Prague Airport (PRG)"
+									autocomplete="off"
+									placeholder="Destination"
+									required
+								/>
+							</div>
+						</div>
+
+						<div class="route-display" data-route-display>
+							Vysoké Mýto → Prague Airport (PRG)
+						</div>
+					</div>
+
+					<div class="summary">
+						<div>
+							<span>Route</span>
+							<strong id="summary-route">Your City → Prague Airport</strong>
+						</div>
+
+						<div>
+							<span>Passengers</span>
+							<strong id="summary-passengers">1</strong>
+						</div>
+
+						<div>
+							<span>Large suitcases</span>
+							<strong id="summary-large-luggage">0</strong>
+						</div>
+
+						<div>
+							<span>Small suitcases</span>
+							<strong id="summary-small-luggage">0</strong>
+						</div>
+
+						<div>
+							<span>Hand luggage / Bags</span>
+							<strong id="summary-hand-luggage">0</strong>
+						</div>
+
+						<div>
+							<span>Vehicle</span>
+							<strong id="summary-car">BMW 3 Series Touring</strong>
+						</div>
+
+						<div class="summary-total">
+							<span>Total price</span>
+							<strong id="summary-price">2,500 CZK</strong>
+						</div>
+					</div>
+
+					<button class="submit" id="submit-button" type="submit">
+						Request transfer
+					</button>
+					<p
+						class="status"
+						id="form-status"
+						role="status"
+						aria-live="polite"
+					></p>
+				</form>
+			</section>
+			<footer>
+				Questions? Contact us by WhatsApp:
+				<a href="https://wa.me/420734676271">+420 734 676 271</a>
+			</footer>
+		</main>
+	</body>
 </html>
