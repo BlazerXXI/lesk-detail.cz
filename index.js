@@ -530,7 +530,7 @@ fetch("./data.json")
 		const featuresContainer = document.querySelector("#svc");
 
 		if (featuresContainer) {
-			(!homeServices ? catalog : homeServices)
+			(!isHomeServices ? catalog : homeServices)
 				.filter((item) => item.active)
 				.forEach((item, index) => {
 					const count = index + 1;
