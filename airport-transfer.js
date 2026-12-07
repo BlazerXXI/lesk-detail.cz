@@ -65,6 +65,20 @@
     $("summary-passengers").textContent = String(passengers);
     $("summary-luggage").textContent = luggageSelect.value;
   }
+  
+  function syncPriceCards() {
+  const passengers = Number(passengerSelect.value);
+
+  document.querySelectorAll(".price-card[data-passengers]").forEach((card) => {
+    const selectedPassengers = Number(card.dataset.passengers);
+    const selected = selectedPassengers === 1
+      ? passengers <= 2
+      : selectedPassengers === passengers;
+
+    card.classList.toggle("selected", selected);
+    card.setAttribute("aria-pressed", String(selected));
+  });
+}
 
   function updatePickupRoute() {
     const city = cityInput.value.trim() || "Your pickup city";
