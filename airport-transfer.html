@@ -5,18 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow, noarchive">
-  <meta name="description" content="Private airport transfer booking from Vysoké Mýto to Prague Airport.">
-  <title>Airport Transfer | Vysoké Mýto → Prague Airport</title>
+  <meta name="description" content="Private airport transfer booking to Prague Airport.">
+  <title>Airport Transfer | Prague Airport</title>
   <link rel="stylesheet" href="airport-transfer.css">
-  <script src="airport-transfer-v2.js" defer></script>
+  <script src="airport-transfer.js" defer></script>
 </head>
 <body>
   <main class="page">
     <header class="hero">
       <div class="eyebrow">PRIVATE TRANSFER</div>
-      <h1>Vysoké Mýto <span>→</span> Prague Airport</h1>
+      <h1><span id="hero-pickup-city">Vysoké Mýto</span> <b>→</b> Prague Airport</h1>
       <p class="lead">Book your ride to Václav Havel Airport Prague. Choose your date and an available departure time below.</p>
-      <div class="route"><span>Pickup</span><strong>Vysoké Mýto</strong><span class="route-arrow">→</span><span>Drop-off</span><strong>Prague Airport (PRG)</strong></div>
+      <div class="route">
+        <span>Pickup</span><strong id="route-pickup-city">Vysoké Mýto</strong>
+        <span class="route-arrow">→</span><span>Drop-off</span><strong>Prague Airport (PRG)</strong>
+      </div>
     </header>
 
     <section class="pricing" aria-labelledby="price-title">
@@ -31,69 +34,51 @@
 
     <section class="booking">
       <h2>Book your transfer</h2>
-      <p class="sub">The booking calendar shows available departure times. Your request will be confirmed after we contact you.</p>
+      <p class="sub">The calendar displays available departure times. Your request will be confirmed after we contact you.</p>
       <form id="transfer-form" novalidate>
         <div class="fields two">
-          <label>Full name *
-            <input name="name" type="text" autocomplete="name" required placeholder="Your full name">
-          </label>
-          <label>Phone number *
-            <input name="phone" type="tel" autocomplete="tel" required placeholder="+63 / +420 ...">
-          </label>
+          <label>Full name *<input name="name" type="text" autocomplete="name" required placeholder="Your full name"></label>
+          <label>Phone number with WhatsApp *<input name="phone" type="tel" autocomplete="tel" required placeholder="+63 / +420 ..."></label>
         </div>
         <div class="fields two">
-          <label>Email (optional)
-            <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
-          </label>
+          <label>Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
           <label>Number of passengers *
             <select id="passengers" name="passengers" required>
-              <option value="1">1 passenger</option>
-              <option value="2">2 passengers</option>
-              <option value="3">3 passengers</option>
-              <option value="4">4 passengers</option>
+              <option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option>
             </select>
           </label>
         </div>
         <div class="fields two">
           <label>Large suitcases *
-            <select id="luggage" name="luggage" required>
-              <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            </select>
+            <select id="luggage" name="luggage" required><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
             <span class="hint" id="luggage-hint">Maximum 3 large suitcases.</span>
           </label>
-          <div class="price-total">
-            <span>Your fixed price</span>
-            <strong id="price-value">2,500 CZK</strong>
-          </div>
+          <div class="price-total"><span>Your fixed price</span><strong id="price-value">2,500 CZK</strong></div>
         </div>
 
         <div class="calendar-panel">
           <h3>Select departure date</h3>
-          <div id="calendar" class="calendar" aria-live="polite">
-            <p class="loading">Loading available dates…</p>
-          </div>
+          <div id="calendar" class="calendar" aria-live="polite"><p class="loading">Loading available dates…</p></div>
           <input type="hidden" name="date" id="booking-date">
           <label class="time-label">Available departure time *
-            <select name="time" id="booking-time" required disabled>
-              <option value="">Please select a date first</option>
-            </select>
+            <select name="time" id="booking-time" required disabled><option value="">Please select a date first</option></select>
           </label>
-          <p class="hint">The calendar reserves a 4-hour time block for each transfer.</p>
+          <p class="hint">Each transfer blocks 4 hours in the calendar. Departure times depend on the calendar's availability settings.</p>
         </div>
 
+        <div class="fields two">
+          <label>Pickup city / town *<input id="pickup-city" name="city" type="text" required value="Vysoké Mýto" placeholder="City or town"></label>
+          <label>Pickup street and house number<input id="pickup-address" name="address" type="text" placeholder="Street, building number"></label>
+        </div>
         <div class="fields">
-          <label>Pickup address in Vysoké Mýto *
-            <input name="address" type="text" required value="Vysoké Mýto" placeholder="Street, building number">
-          </label>
-          <label>Pickup details (optional)
-            <input name="addressExtra" type="text" placeholder="Hotel, dormitory, entrance, etc.">
-          </label>
+          <label>Pickup details (optional)<input name="addressExtra" type="text" placeholder="Hotel, dormitory, entrance, meeting point, etc."></label>
         </div>
         <label>Additional information (optional)
           <textarea name="message" rows="3" placeholder="Flight number, preferred pickup details, child seats, or other requests…"></textarea>
         </label>
+
         <div class="summary">
-          <div><span>Route</span><strong id="summary-route">Your pickup location → Prague Airport</strong></div>
+          <div><span>Route</span><strong id="summary-route">Vysoké Mýto → Prague Airport</strong></div>
           <div><span>Passengers</span><strong id="summary-passengers">1</strong></div>
           <div><span>Large suitcases</span><strong id="summary-luggage">0</strong></div>
           <div class="summary-total"><span>Total price</span><strong id="summary-price">2,500 CZK</strong></div>
@@ -102,7 +87,7 @@
         <p class="status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
-    <footer>Questions? Contact us by phone: <a href="tel:+420734676271">+420 734 676 271</a></footer>
+    <footer>Questions? Contact us by WhatsApp: <a href="https://wa.me/420734676271">+420 734 676 271</a></footer>
   </main>
 </body>
 </html>
