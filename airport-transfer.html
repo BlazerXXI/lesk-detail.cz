@@ -8,15 +8,15 @@
   <meta name="description" content="Private airport transfer booking from Vysoké Mýto to Prague Airport.">
   <title>Airport Transfer | Vysoké Mýto → Prague Airport</title>
   <link rel="stylesheet" href="airport-transfer.css">
-  <script src="airport-transfer.js" defer></script>
+  <script src="airport-transfer-v2.js" defer></script>
 </head>
 <body>
   <main class="page">
     <header class="hero">
       <div class="eyebrow">PRIVATE TRANSFER</div>
-      <h1>Your City <span>→</span> Prague Airport</h1>
+      <h1>Vysoké Mýto <span>→</span> Prague Airport</h1>
       <p class="lead">Book your ride to Václav Havel Airport Prague. Choose your date and an available departure time below.</p>
-      <div class="route"><span>Pickup</span><strong>Your City</strong><span class="route-arrow">→</span><span>Drop-off</span><strong>Prague Airport (PRG)</strong></div>
+      <div class="route"><span>Pickup</span><strong>Vysoké Mýto</strong><span class="route-arrow">→</span><span>Drop-off</span><strong>Prague Airport (PRG)</strong></div>
     </header>
 
     <section class="pricing" aria-labelledby="price-title">
@@ -37,7 +37,7 @@
           <label>Full name *
             <input name="name" type="text" autocomplete="name" required placeholder="Your full name">
           </label>
-          <label>Phone number with WhatsApp *
+          <label>Phone number *
             <input name="phone" type="tel" autocomplete="tel" required placeholder="+63 / +420 ...">
           </label>
         </div>
@@ -82,7 +82,7 @@
         </div>
 
         <div class="fields">
-          <label>Pickup address *
+          <label>Pickup address in Vysoké Mýto *
             <input name="address" type="text" required value="Vysoké Mýto" placeholder="Street, building number">
           </label>
           <label>Pickup details (optional)
@@ -93,7 +93,7 @@
           <textarea name="message" rows="3" placeholder="Flight number, preferred pickup details, child seats, or other requests…"></textarea>
         </label>
         <div class="summary">
-          <div><span>Route</span><strong>Vysoké Mýto → Prague Airport</strong></div>
+          <div><span>Route</span><strong id="summary-route">Your pickup location → Prague Airport</strong></div>
           <div><span>Passengers</span><strong id="summary-passengers">1</strong></div>
           <div><span>Large suitcases</span><strong id="summary-luggage">0</strong></div>
           <div class="summary-total"><span>Total price</span><strong id="summary-price">2,500 CZK</strong></div>
@@ -102,7 +102,7 @@
         <p class="status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
-    <footer>Questions? Contact us by WhatsApp: <a href="https://wa.me/+420734676271">+420 734 676 271</a></footer>
+    <footer>Questions? Contact us by phone: <a href="tel:+420734676271">+420 734 676 271</a></footer>
   </main>
 </body>
 </html>

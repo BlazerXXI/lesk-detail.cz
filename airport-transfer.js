@@ -17,6 +17,7 @@
   const luggageSelect = document.getElementById("luggage");
   const status = document.getElementById("form-status");
   const submitButton = document.getElementById("submit-button");
+  const pickupCityInput = document.getElementById("pickup-city");
   const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const weekdays = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   let currentMonth = new Date();
@@ -49,6 +50,17 @@
   }
   passengerSelect.addEventListener("change",updatePrice);
   luggageSelect.addEventListener("change",()=>document.getElementById("summary-luggage").textContent=luggageSelect.value);
+
+  function updatePickupRoute() {
+    const city = pickupCityInput.value.trim() || "Your pickup location";
+    const address = form.elements.address.value.trim();
+    const routeLabel = address ? `${city} — ${address}` : city;
+    document.getElementById("hero-pickup-city").textContent = city;
+    document.getElementById("route-pickup-city").textContent = city;
+    document.getElementById("summary-route").textContent = `${routeLabel} → Prague Airport`;
+  }
+  pickupCityInput.addEventListener("input", updatePickupRoute);
+  form.elements.address.addEventListener("input", updatePickupRoute);
 
   function resetTimes(message="Please select a date first") {
     timeSelect.replaceChildren();
@@ -129,14 +141,18 @@
     const fd=new FormData(form);
     const name=String(fd.get("name")||"").trim(), phone=String(fd.get("phone")||"").trim();
     const email=String(fd.get("email")||"").trim(), date=dateInput.value, time=timeSelect.value;
+    const pickupCity=String(fd.get("city")||"").trim();
+    const pickupAddress=String(fd.get("address")||"").trim();
+    const pickupRoute=pickupAddress ? `${pickupCity} — ${pickupAddress}` : pickupCity;
     const passengers=Number(passengerSelect.value), luggage=Number(luggageSelect.value), price=prices[passengers];
     if(!name||!phone){showStatus("Please enter your name and phone number.","error");return;}
+    if(!pickupCity){showStatus("Please enter your pickup city.","error");return;}
     if(!date||!time){showStatus("Please select an available date and departure time.","error");return;}
     if(luggage>maxLuggage()){showStatus("The selected number of suitcases exceeds the limit.","error");return;}
     const userMessage=String(fd.get("message")||"").trim();
     const note=[
       "PRIVATE AIRPORT TRANSFER",
-      "Route: Vysoké Mýto → Prague Airport (PRG)",
+      `Route: ${pickupRoute} → Prague Airport (PRG)`,
       `Passengers: ${passengers}`,
       `Large suitcases: ${luggage}`,
       `Fixed transfer price: ${price} CZK`,
@@ -148,8 +164,8 @@
       serviceIds:SERVICE_IDS,
       serviceQuantities:{"detailed-interior":1},
       bookingType:BOOKING_TYPE,carTypeId:CAR_TYPE_ID,
-      address:String(fd.get("address")||"Vysoké Mýto").trim(),
-      city:"Vysoké Mýto",
+      address:pickupAddress || pickupCity,
+      city:pickupCity,
       addressExtra:String(fd.get("addressExtra")||"").trim()
     };
     submitButton.disabled=true;submitButton.textContent="Sending request…";
@@ -159,11 +175,11 @@
       const result=await response.json();
       if(!result.success)throw new Error(result.error||"The booking request could not be sent.");
       showStatus("Your transfer request has been sent. We will contact you to confirm the details.","success");
-      form.reset();dateInput.value="";resetTimes();updatePrice();
+      form.reset();dateInput.value="";resetTimes();updatePrice();updatePickupRoute();
       monthCache.clear();loadMonth();
     }catch(err){showStatus(err.message||"Something went wrong. Please contact us by phone.","error");}
     finally{submitButton.disabled=false;submitButton.textContent="Request transfer";}
   });
   function showStatus(message,type){status.textContent=message;status.className=`status ${type}`;}
-  updatePrice();resetTimes();loadMonth();
+  updatePrice();updatePickupRoute();resetTimes();loadMonth();
 })();
