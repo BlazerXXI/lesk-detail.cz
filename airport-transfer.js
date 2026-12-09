@@ -10,7 +10,16 @@
 	const SERVICE_QUANTITIES = { "detailed-interior": 1 };
 	const CAR_TYPE_ID = "small";
 	const BOOKING_TYPE = "transfer";
-	const prices = { 1: 2500, 2: 2500, 3: 3000, 4: 4000 };
+const prices = {
+  1: 2500,
+  2: 2500,
+  3: 3000,
+  4: 3600,
+  5: 5000,
+  6: 5700,
+  7: 6300,
+  8: 7200,
+};
 
 	const $ = (id) => document.getElementById(id);
 	const form = $("transfer-form");
@@ -150,102 +159,125 @@
 	const localDate = (date) =>
 		`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
-	function getSelectedCar() {
-		const passengers = Number(passengerSelect.value);
-		const largeLuggage = Number(largeLuggageSelect.value);
 
-		return passengers >= 4 || largeLuggage > 3 ? "skoda" : "bmw";
-	}
+function getSelectedCar() {
+  const passengers = Number(passengerSelect.value);
+  const largeLuggage = Number(largeLuggageSelect.value);
 
-	function calculateTransferPrice() {
-		const passengers = Number(passengerSelect.value);
-		const largeLuggage = Number(largeLuggageSelect.value);
+  if (passengers >= 5) return "both";
 
-		const basePrice = prices[passengers] || 2500;
+  return largeLuggage > 3 ? "skoda" : "bmw";
+}
 
-		const recommendedLuggage = passengers >= 4 ? 4 : 3;
+function getMaximumLargeLuggage() {
+  const passengers = Number(passengerSelect.value);
+  const car = getSelectedCar();
 
-		const additionalLuggageCost =
-			Math.max(0, largeLuggage - recommendedLuggage) * 500;
+  if (passengers === 5) return 11;
+  if (passengers >= 6) return 7;
 
-		return basePrice + additionalLuggageCost;
-	}
+  if (car === "skoda" && passengers === 1) return 8;
+  if (car === "skoda") return 4;
 
-	function updateCarImage() {
-		const selectedCar = getSelectedCar();
+  return 3;
+}
 
-		$("summary-car").textContent =
-			selectedCar === "skoda" ? "Škoda Octavia Scout" : "BMW 3 Series Touring";
-	}
+function calculateTransferPrice() {
+  const passengers = Number(passengerSelect.value);
 
-	function syncPriceCards() {
-		const passengers = Number(passengerSelect.value);
-		const selectedCar = getSelectedCar();
-		const currentPrice = calculateTransferPrice();
+  return prices[passengers] || prices[1];
+}
 
-		document.querySelectorAll(".price-card[data-car]").forEach((card) => {
-			const car = card.dataset.car;
-			const allowedPassengers = card.dataset.passengers.split(",").map(Number);
 
-			const selected =
-				car === selectedCar &&
-				(selectedCar === "skoda" || allowedPassengers.includes(passengers));
 
-			card.classList.toggle("selected", selected);
-			card.setAttribute("aria-pressed", String(selected));
+function updateCarImage() {
+  const selectedCar = getSelectedCar();
 
-			const priceElement = card.querySelector(".card-price-value");
+  const labels = {
+    bmw: "BMW 3 Series Touring",
+    skoda: "Škoda Octavia Scout",
+    both: "BMW E91 + Škoda Octavia Scout",
+  };
 
-			if (priceElement) {
-				const displayedPrice = selected
-					? currentPrice
-					: Number(card.dataset.basePrice);
+  $("summary-car").textContent = labels[selectedCar];
+}
 
-				priceElement.textContent = displayedPrice.toLocaleString("en-US");
-			}
-		});
-	}
 
-	function updateLuggageSummary() {
-		$("summary-large-luggage").textContent = largeLuggageSelect.value;
 
-		$("summary-small-luggage").textContent = smallLuggageSelect.value;
+function syncPriceCards() {
+  const passengers = Number(passengerSelect.value);
 
-		$("summary-hand-luggage").textContent = handLuggageSelect.value;
+  document.querySelectorAll(".price-card[data-passengers]").forEach((card) => {
+    const selected = Number(card.dataset.passengers) === passengers;
+    const total = Number(card.dataset.basePrice);
+    const perPerson = total / Number(card.dataset.passengers);
 
-		const large = Number(largeLuggageSelect.value);
-		const small = Number(smallLuggageSelect.value);
-		const bags = Number(handLuggageSelect.value);
+    card.classList.toggle("selected", selected);
+    card.setAttribute("aria-pressed", String(selected));
 
-		const needsConfirmation =
-			large > 4 || (large > 3 && small > 5) || (large >= 4 && small > 3);
+    const priceElement = card.querySelector(".card-price-value");
+    const totalElement = card.querySelector(".card-trip-total");
 
-		let hint = "Please declare all luggage before booking.";
+    if (priceElement) {
+      priceElement.textContent = perPerson.toLocaleString("en-US");
+    }
 
-		if (needsConfirmation) {
-			hint =
-				"Your luggage requires individual capacity confirmation. We will contact you before confirming the transfer.";
-		}
+    if (totalElement) {
+      totalElement.textContent = total.toLocaleString("en-US") + " CZK";
+    }
+  });
+}
 
-		$("luggage-capacity-hint").textContent = hint;
-		$("luggage-capacity-hint").classList.toggle(
-			"capacity-warning",
-			needsConfirmation,
-		);
-	}
 
-	function updatePriceAndLuggage() {
-		const passengers = Number(passengerSelect.value);
-		const price = calculateTransferPrice();
 
-		$("price-value").textContent = money(price);
-		$("summary-price").textContent = money(price);
-		$("summary-passengers").textContent = String(passengers);
+function updateLuggageSummary() {
+  $("summary-large-luggage").textContent = largeLuggageSelect.value;
+  $("summary-small-luggage").textContent = smallLuggageSelect.value;
+  $("summary-hand-luggage").textContent = handLuggageSelect.value;
 
-		updateLuggageSummary();
-		updateCarImage();
-		syncPriceCards();
-	}
+  const large = Number(largeLuggageSelect.value);
+  const maxLarge = getMaximumLargeLuggage();
+
+  const needsConfirmation = large > maxLarge;
+
+  let hint =
+    `Estimated allowance: up to ${maxLarge} large XL suitcases. ` +
+    "Please provide exact dimensions for XL luggage.";
+
+  if (needsConfirmation) {
+    hint =
+      `Your luggage exceeds the estimated capacity of ${maxLarge} XL suitcases. ` +
+      "Please contact us to confirm the loading plan before booking.";
+  }
+
+  $("luggage-capacity-hint").textContent = hint;
+
+  $("luggage-capacity-hint").classList.toggle(
+    "capacity-warning",
+    needsConfirmation
+  );
+}
+
+
+
+function updatePriceAndLuggage() {
+  const passengers = Number(passengerSelect.value);
+  const totalPrice = calculateTransferPrice();
+  const perPersonPrice = totalPrice / passengers;
+
+  $("price-value").textContent = money(perPersonPrice);
+  $("trip-total-value").textContent = `Total trip: ${money(totalPrice)}`;
+
+  $("summary-price").textContent = money(perPersonPrice);
+  $("summary-trip-total").textContent = money(totalPrice);
+
+  $("summary-passengers").textContent = String(passengers);
+
+  updateLuggageSummary();
+  updateCarImage();
+  syncPriceCards();
+}
+
 
 	function resetTimes(message = "Please select a date first") {
 		timeSelect.replaceChildren();
@@ -484,12 +516,20 @@
 			"PRIVATE AIRPORT TRANSFER",
 			`Route: ${routeFromValue} → ${routeToValue}`,
 			`Passengers: ${passengers}`,
-			`Vehicle: ${getSelectedCar() === "skoda" ? "Skoda Octavia Scout" : "BMW 3 Series Touring"}`,
+`Vehicles: ${
+  getSelectedCar() === "both"
+    ? "BMW E91 + Skoda Octavia Scout"
+    : getSelectedCar() === "skoda"
+      ? "Skoda Octavia Scout"
+      : "BMW 3 Series Touring"
+}`,
+
 			`Large suitcases: ${largeLuggage}`,
 			`Small suitcases: ${smallLuggage}`,
 			`Hand luggage / Bags: ${handLuggage}`,
 			dimensions ? `Largest suitcase dimensions: ${dimensions}` : "",
-			`Fixed transfer price: ${price} CZK`,
+`Price per person: ${Math.round(price / passengers)} CZK`,
+`Total trip price: ${price} CZK`,
 			"Reserved calendar duration: 4 hours",
 			addressExtra ? `Pickup details: ${addressExtra}` : "",
 			extraMessage ? `Additional information: ${extraMessage}` : "",
@@ -565,25 +605,20 @@
 	smallLuggageSelect.addEventListener("change", updatePriceAndLuggage);
 	handLuggageSelect.addEventListener("change", updatePriceAndLuggage);
 
-	const priceCards = document.querySelectorAll(".price-card");
 
-	priceCards.forEach((card) => {
-		card.addEventListener("click", () => {
-			if (!passengerSelect || !largeLuggageSelect) return;
+const priceCards = document.querySelectorAll(".price-card");
 
-			const passengersValues = card.dataset.passengers
-				.split(",")
-				.map((value) => Number(value.trim()));
+priceCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    const passengers = Number(card.dataset.passengers);
+    const luggage = Number(card.dataset.luggage);
 
-			const passengers = Math.max(...passengersValues);
-			const luggage = Number(card.dataset.luggage);
+    passengerSelect.value = String(passengers);
+    largeLuggageSelect.value = String(luggage);
 
-			passengerSelect.value = String(passengers);
-			largeLuggageSelect.value = String(luggage);
-
-			updatePriceAndLuggage();
-		});
-	});
+    updatePriceAndLuggage();
+  });
+});
 
 	[largeLuggageSelect, smallLuggageSelect, handLuggageSelect].forEach(
 		(select) => {
