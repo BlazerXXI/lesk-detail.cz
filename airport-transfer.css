@@ -731,3 +731,41 @@ footer a {
 		padding: 14px;
 	}
 }
+
+
+/* Per-person and total trip pricing */
+
+.price-card .price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #17232e;
+  margin: 10px 0 3px;
+}
+
+.price-card .price small {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.price-card .trip-total {
+  margin-top: 3px;
+  font-size: 0.9rem;
+  color: #687582;
+}
+
+.price-card .trip-total strong {
+  color: #17232e;
+  font-size: 1rem;
+}
+
+.price-total small {
+  margin-top: 5px;
+  color: #687582;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.summary-total {
+  justify-content: space-between;
+}
+
