@@ -67,43 +67,53 @@ const prices = {
 		{ element: routeToBottom, source: "bottom" },
 	];
 
-	function updateRouteDisplay(source = "top") {
-		if (!routeFrom || !routeTo) return;
+	
+function updateRouteDisplay(source = "top") {
+  if (!routeFrom || !routeTo) return;
 
-		if (source === "bottom") {
-			if (routeFromBottom) routeFrom.value = routeFromBottom.value;
-			if (routeToBottom) routeTo.value = routeToBottom.value;
-		} else {
-			if (routeFromBottom) routeFromBottom.value = routeFrom.value;
-			if (routeToBottom) routeToBottom.value = routeTo.value;
-		}
+  if (source === "bottom") {
+    routeFrom.value = routeFromBottom.value;
+    routeTo.value = routeToBottom.value;
+  } else {
+    if (source === "city") {
+      routeFrom.value = cityInput.value;
+    }
 
-		const from = routeFrom.value.trim();
-		const to = routeTo.value.trim();
-		const routeText = `${from} → ${to}`;
+    if (routeFromBottom) routeFromBottom.value = routeFrom.value;
+    if (routeToBottom) routeToBottom.value = routeTo.value;
+  }
 
-		document.querySelectorAll("[data-route-display]").forEach((element) => {
-			element.textContent = routeText;
-		});
+  const from = routeFrom.value.trim();
+  const to = routeTo.value.trim();
+  const routeText = `${from} → ${to}`;
 
-		const summaryRoute = $("summary-route");
-		if (summaryRoute) {
-			summaryRoute.textContent = routeText;
-		}
+  document.querySelectorAll("[data-route-display]").forEach((element) => {
+    element.textContent = routeText;
+  });
 
-		if (cityInput) {
-			cityInput.value = from;
-		}
-	}
+  const summaryRoute = $("summary-route");
+  if (summaryRoute) summaryRoute.textContent = routeText;
 
-	// Синхронизация при редактировании любого поля
-	routeInputs.forEach(({ element, source }) => {
-		if (!element) return;
+  if (cityInput && source !== "city") {
+    cityInput.value = from;
+  }
+}
 
-		element.addEventListener("input", () => {
-			updateRouteDisplay(source);
-		});
-	});
+// Изменение любого поля маршрута
+routeInputs.forEach(({ element, source }) => {
+  if (!element) return;
+
+  element.addEventListener("input", () => {
+    updateRouteDisplay(source);
+  });
+});
+
+// Изменение города непосредственно в форме бронирования
+if (cityInput) {
+  cityInput.addEventListener("input", () => {
+    updateRouteDisplay("city");
+  });
+}
 
 	// Перестановка маршрута из любой кнопки
 	document.querySelectorAll("[data-swap-route]").forEach((button) => {
