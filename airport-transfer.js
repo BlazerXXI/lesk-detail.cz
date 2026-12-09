@@ -4,10 +4,10 @@
 	const API_URL =
 		"https://script.google.com/macros/s/AKfycbxSXG1RVhQYMCFbKREmOlVHzxAgDe01XtoxzgYrQ-CaOnjHLrE4td18Gc5MtgrmBIC4/exec";
 
-	// The existing 4-hour service is used only to calculate calendar availability.
+	// The existing 2-hour service is used only to calculate calendar availability.
 	// Transfer pricing is fixed separately and written into the booking note.
-	const SERVICE_IDS = ["detailed-interior"];
-	const SERVICE_QUANTITIES = { "detailed-interior": 1 };
+	const SERVICE_IDS = ["headlight-polishing"];
+	const SERVICE_QUANTITIES = { "headlight-polishing": 1 };
 	const CAR_TYPE_ID = "small";
 	const BOOKING_TYPE = "transfer";
 const prices = {
