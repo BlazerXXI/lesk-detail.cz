@@ -11,9 +11,9 @@
 	const CAR_TYPE_ID = "small";
 	const BOOKING_TYPE = "transfer";
 const prices = {
-  1: 2800,
-  2: 2800,
-  3: 2800,
+  1: 2500,
+  2: 2500,
+  3: 2700,
   4: 3000,
 };
 
