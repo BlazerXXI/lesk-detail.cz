@@ -11,14 +11,10 @@
 	const CAR_TYPE_ID = "small";
 	const BOOKING_TYPE = "transfer";
 const prices = {
-  1: 2500,
-  2: 2500,
-  3: 3000,
-  4: 3600,
-  5: 5000,
-  6: 5700,
-  7: 6300,
-  8: 7200,
+  1: 2800,
+  2: 2800,
+  3: 2800,
+  4: 3000,
 };
 
 	const $ = (id) => document.getElementById(id);
@@ -215,12 +211,16 @@ function updateCarImage() {
 
 
 function syncPriceCards() {
-  const passengers = Number(passengerSelect.value);
+  const passengers = Number(passengerSelect.value) || 1;
+  const total = prices[passengers] || prices[1];
+  const perPerson = total / passengers;
 
   document.querySelectorAll(".price-card[data-passengers]").forEach((card) => {
-    const selected = Number(card.dataset.passengers) === passengers;
-    const total = Number(card.dataset.basePrice);
-    const perPerson = total / Number(card.dataset.passengers);
+    const allowedPassengers = card.dataset.passengers
+      .split(",")
+      .map(Number);
+
+    const selected = allowedPassengers.includes(passengers);
 
     card.classList.toggle("selected", selected);
     card.setAttribute("aria-pressed", String(selected));
@@ -229,11 +229,11 @@ function syncPriceCards() {
     const totalElement = card.querySelector(".card-trip-total");
 
     if (priceElement) {
-      priceElement.textContent = perPerson.toLocaleString("en-US");
+      priceElement.textContent = Math.round(perPerson).toLocaleString("en-US");
     }
 
     if (totalElement) {
-      totalElement.textContent = total.toLocaleString("en-US") + " CZK";
+      totalElement.textContent = money(total);
     }
   });
 }
@@ -614,21 +614,6 @@ function updatePriceAndLuggage() {
 	largeLuggageSelect.addEventListener("change", updatePriceAndLuggage);
 	smallLuggageSelect.addEventListener("change", updatePriceAndLuggage);
 	handLuggageSelect.addEventListener("change", updatePriceAndLuggage);
-
-
-const priceCards = document.querySelectorAll(".price-card");
-
-priceCards.forEach((card) => {
-  card.addEventListener("click", () => {
-    const passengers = Number(card.dataset.passengers);
-    const luggage = Number(card.dataset.luggage);
-
-    passengerSelect.value = String(passengers);
-    largeLuggageSelect.value = String(luggage);
-
-    updatePriceAndLuggage();
-  });
-});
 
 	[largeLuggageSelect, smallLuggageSelect, handLuggageSelect].forEach(
 		(select) => {
